@@ -12,5 +12,7 @@
   },
   "theme": { "day_from_hour": 6, "night_from_hour": 20, "force": null },
   "day":   { "lottie": "day.json" },
-  "night": { "lottie": "night.json" }
+  "night": { "lottie": "night.json" },
+  "day_wide":   { "lottie": "day_wide.json" },
+  "night_wide": { "lottie": "night_wide.json" }
 }
