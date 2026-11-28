@@ -55,6 +55,12 @@ export async function proxy(request: NextRequest) {
     return response
   }
 
+  // Desktop app sign-in: after ANY login (Google / VK / Telegram / email) the site lands on /dashboard, so a pending
+  // desktop request (cookie set by /api/auth/desktop) brings the browser back to hand the session to the app.
+  if (token && request.cookies.get('imba_desktop') && !path.startsWith('/_next')) {
+    return NextResponse.redirect(new URL('/api/auth/desktop', request.url))
+  }
+
   if (!isPublic && !token) {
     return NextResponse.redirect(new URL('/auth/login', request.url))
   }
