@@ -14,7 +14,7 @@ const page = (body: string) =>
 
 export async function GET(req: NextRequest) {
   const url = req.nextUrl
-  const origin = process.env.NEXT_PUBLIC_SITE_URL || 'https://imba.live'
+  const origin = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.imba.live'
   const challenge = url.searchParams.get('challenge')
   const state = url.searchParams.get('state') || ''
   if (challenge) {
