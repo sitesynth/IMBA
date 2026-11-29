@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "rev": 14,
+  "rev": 40,
   "screen": "login",
   "top": [
     {
@@ -123,10 +123,10 @@
         {
           "type": "card",
           "fill": "width",
-          "padding": 14,
+          "padding": 26,
           "radius": 24,
           "bg": "#FFFFFF",
-          "spacing": 9,
+          "spacing": 10,
           "children": [
             {
               "type": "button",
@@ -205,10 +205,11 @@
                     "en": "Email — sign in without password"
                   },
                   "options": {
-                    "font": "14",
-                    "pad_v": "7",
-                    "pad_h": "14",
-                    "radius": "18"
+                    "plain": "1",
+                    "font": "15",
+                    "pad_v": "12",
+                    "pad_h": "20",
+                    "radius": "23"
                   }
                 },
                 {
@@ -283,10 +284,10 @@
                 "en": "you@example.com"
               },
               "options": {
-                "font": "14",
-                "pad_v": "7",
-                "pad_h": "14",
-                "radius": "18"
+                "font": "15",
+                "pad_v": "12",
+                "pad_h": "20",
+                "radius": "23"
               }
             },
             {
@@ -308,10 +309,10 @@
               },
               "options": {
                 "eye": "1",
-                "font": "14",
-                "pad_v": "7",
-                "pad_h": "14",
-                "radius": "18"
+                "font": "15",
+                "pad_v": "12",
+                "pad_h": "20",
+                "radius": "23"
               }
             },
             {
