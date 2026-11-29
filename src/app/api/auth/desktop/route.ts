@@ -1,4 +1,4 @@
-// and hands it to the app through yptun://login?code=..&state=..  (the code is also shown, for the manual case).
+// and hands it to the app through imba://login?code=..&state=..  (the code is also shown, for the manual case).
 import { NextRequest, NextResponse } from 'next/server'
 
 const API = process.env.IMBA_API_URL || 'https://api.imba.live'
@@ -35,6 +35,6 @@ export async function GET(req: NextRequest) {
   const done = (html: string) => { const res = page(html); res.cookies.delete(COOKIE); return res }
   if (!r.ok) return done('<h2>Sign-in failed</h2><p>Close this tab and try again from the app.</p>')
   const { code } = await r.json()
-  const link = `yptun://login?code=${encodeURIComponent(code)}&state=${encodeURIComponent(st || '')}`
+  const link = `imba://login?code=${encodeURIComponent(code)}&state=${encodeURIComponent(st || '')}`
   return done(`<h2>Signed in</h2><p>Returning to the IMBA app…</p><p><a href="${link}">Open the app</a></p><script>location.href=${JSON.stringify(link)}</script>`)
 }
