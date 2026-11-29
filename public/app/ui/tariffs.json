@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "rev": 5,
+  "rev": 66,
   "screen": "tariffs",
   "on_open": {
     "name": "refresh_account"
@@ -15,9 +15,14 @@
       "spacing": 4,
       "children": [
         {
-          "type": "icon_button",
-          "icon": "close",
-          "text": "Back",
+          "type": "button",
+          "variant": "tonal",
+          "height": 40,
+          "radius": 20,
+          "i18n": {
+            "ru": "← Назад",
+            "en": "← Back"
+          },
           "action": {
             "name": "back"
           }
@@ -196,7 +201,7 @@
                       "children": [
                         {
                           "type": "text",
-                          "text": "✨ Выгоднее всех",
+                          "text": "Выгоднее всех",
                           "bold": true,
                           "size": 11,
                           "bg": "#55DB9C",
@@ -315,7 +320,7 @@
                       "children": [
                         {
                           "type": "text",
-                          "text": "🔥 Популярный",
+                          "text": "Популярный",
                           "bold": true,
                           "size": 11,
                           "bg": "#FFD731",

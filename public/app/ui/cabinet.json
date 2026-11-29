@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "rev": 5,
+  "rev": 66,
   "screen": "cabinet",
   "on_open": {
     "name": "refresh_account"
@@ -15,9 +15,14 @@
       "spacing": 4,
       "children": [
         {
-          "type": "icon_button",
-          "icon": "close",
-          "text": "Back",
+          "type": "button",
+          "variant": "tonal",
+          "height": 40,
+          "radius": 20,
+          "i18n": {
+            "ru": "← Назад",
+            "en": "← Back"
+          },
           "action": {
             "name": "back"
           }
@@ -154,15 +159,20 @@
         },
         {
           "type": "button",
-          "variant": "text",
           "fill": "width",
+          "height": 52,
+          "bg": "#FFFFFF",
+          "color": "#E53935",
+          "border": 2,
+          "shadow": 3,
+          "radius": 26,
+          "icon": "logout",
           "i18n": {
             "ru": "Выйти из аккаунта",
             "en": "Sign out"
           },
           "action": {
-            "name": "logout",
-            "then": null
+            "name": "logout"
           }
         }
       ]

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "rev": 68,
+  "screen": "card",
+  "top": [],
+  "body": [
+    {
+      "type": "scroll",
+      "fill": "both",
+      "padding": 24,
+      "spacing": 12,
+      "align": "center",
+      "arrange": "center",
+      "children": [
+        {
+          "type": "icon",
+          "icon": "card",
+          "size": 64
+        },
+        {
+          "type": "text",
+          "i18n": {
+            "ru": "Карта IMBA скоро",
+            "en": "IMBA card is coming soon"
+          },
+          "style": "title",
+          "bold": true,
+          "size": 22,
+          "align": "center"
+        },
+        {
+          "type": "text",
+          "i18n": {
+            "ru": "Виртуальные карты скоро запустятся.",
+            "en": "Virtual cards are launching soon."
+          },
+          "align": "center",
+          "color": "onSurfaceVariant"
+        },
+        {
+          "type": "button",
+          "fill": "width",
+          "bg": "#9A9A9A",
+          "color": "#FFFFFF",
+          "radius": 24,
+          "i18n": {
+            "ru": "Скоро",
+            "en": "Coming soon"
+          },
+          "action": {
+            "name": "noop"
+          }
+        }
+      ]
+    }
+  ],
+  "bottom": []
+}
