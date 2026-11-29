@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "rev": 2,
+  "rev": 4,
   "screen": "cabinet",
   "top": [],
   "body": [
@@ -57,8 +57,8 @@
           "icon": "bolt",
           "fill": "width",
           "i18n": {
-            "ru": "Продолжить к подключению",
-            "en": "Continue to connection"
+            "ru": "На главную",
+            "en": "Home"
           },
           "action": {
             "name": "back"
@@ -73,8 +73,8 @@
             "en": "Top up"
           },
           "action": {
-            "name": "open_cabinet",
-            "url": "/dashboard/billing/topup"
+            "name": "open_screen",
+            "screen": "topup"
           }
         },
         {
@@ -83,26 +83,12 @@
           "icon": "account",
           "fill": "width",
           "i18n": {
-            "ru": "Открыть кабинет",
-            "en": "Open account"
+            "ru": "Тарифы и покупка",
+            "en": "Plans & purchase"
           },
           "action": {
-            "name": "open_cabinet",
-            "url": "/dashboard"
-          }
-        },
-        {
-          "type": "button",
-          "variant": "tonal",
-          "icon": "info",
-          "fill": "width",
-          "i18n": {
-            "ru": "Поддержка",
-            "en": "Support"
-          },
-          "action": {
-            "name": "open_cabinet",
-            "url": "/dashboard/settings"
+            "name": "open_screen",
+            "screen": "tariffs"
           }
         },
         {
@@ -121,5 +107,8 @@
       "arrange": "center"
     }
   ],
-  "bottom": []
+  "bottom": [],
+  "on_open": {
+    "name": "refresh_account"
+  }
 }
