@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "rev": 108,
+  "rev": 109,
   "screen": "home",
   "top": [
     {
@@ -340,17 +340,18 @@
                           "text": "{{radio_track}}",
                           "show_if": "{{radio_track}}!=",
                           "bold": true,
-                          "size": 15,
+                          "size": 13,
                           "marquee": true,
                           "weight": 1
                         },
                         {
                           "type": "text",
-                          "text": "TrackSnack",
+                          "text": "tracksnack.live",
                           "show_if": "{{radio_track}}==",
                           "bold": true,
-                          "size": 15,
-                          "weight": 1
+                          "size": 13,
+                          "weight": 1,
+                          "marquee": true
                         }
                       ]
                     },
@@ -723,17 +724,18 @@
                                   "text": "{{radio_track}}",
                                   "show_if": "{{radio_track}}!=",
                                   "bold": true,
-                                  "size": 15,
+                                  "size": 13,
                                   "marquee": true,
                                   "weight": 1
                                 },
                                 {
                                   "type": "text",
-                                  "text": "TrackSnack",
+                                  "text": "tracksnack.live",
                                   "show_if": "{{radio_track}}==",
                                   "bold": true,
-                                  "size": 15,
-                                  "weight": 1
+                                  "size": 13,
+                                  "weight": 1,
+                                  "marquee": true
                                 }
                               ]
                             },
