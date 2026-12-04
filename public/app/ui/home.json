@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "rev": 113,
+  "rev": 114,
   "screen": "home",
   "top": [
     {
@@ -327,7 +327,7 @@
                       "weight": 1,
                       "align": "center",
                       "spacing": 8,
-                      "padding_start": 12,
+                      "padding_start": 20,
                       "padding_end": 6,
                       "show_if": "{{radio_available}}==1",
                       "action": {
@@ -712,7 +712,7 @@
                               "weight": 1,
                               "align": "center",
                               "spacing": 8,
-                              "padding_start": 12,
+                              "padding_start": 20,
                               "padding_end": 6,
                               "show_if": "{{radio_available}}==1",
                               "action": {
