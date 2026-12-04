@@ -1,6 +1,6 @@
 {
-  "schema": 1,
-  "rev": 94,
+  "schema": 4,
+  "rev": 105,
   "screen": "home",
   "top": [
     {
@@ -186,67 +186,34 @@
       "spacing": 12,
       "children": [
         {
-          "type": "list",
-          "url": "/v1/me/vpn/first-month-offer",
+          "type": "row",
           "fill": "width",
-          "when": {
-            "logged_in": true
-          },
+          "arrange": "between",
+          "align": "center",
+          "padding_h": 8,
           "children": [
             {
-              "type": "card",
-              "fill": "width",
-              "padding": 16,
-              "spacing": 8,
-              "bg": "#FFF0B8",
-              "show_if": "{{item.available}}",
-              "children": [
-                {
-                  "type": "text",
-                  "i18n": {
-                    "ru": "Первый месяц — {{item.price_rub}} ₽",
-                    "en": "First month — {{item.price_rub}} ₽"
-                  },
-                  "style": "title",
-                  "bold": true,
-                  "size": 18
-                },
-                {
-                  "type": "text",
-                  "i18n": {
-                    "ru": "вместо {{item.full_price_rub}} ₽ · один раз на аккаунт",
-                    "en": "instead of {{item.full_price_rub}} ₽ · once per account"
-                  },
-                  "size": 13,
-                  "color": "onSurfaceVariant"
-                },
-                {
-                  "type": "button",
-                  "fill": "width",
-                  "bg": "#111111",
-                  "color": "#FFFFFF",
-                  "icon": "bolt",
-                  "i18n": {
-                    "ru": "Подключить",
-                    "en": "Activate"
-                  },
-                  "action": {
-                    "name": "api",
-                    "url": "/v1/me/vpn/trial-activate",
-                    "success_text": "Готово: первый месяц подключён, подписка уже в приложении.",
-                    "then": {
-                      "name": "refresh_account"
-                    }
-                  },
-                  "radius": 24
-                }
-              ]
+              "type": "widget",
+              "widget": "connection_timer",
+              "options": {
+                "style": "flip",
+                "card": "#FFFFFF",
+                "ink": "#000000",
+                "shadow": "#000000",
+                "fx": ""
+              }
+            },
+            {
+              "type": "widget",
+              "widget": "radio",
+              "options": {
+                "url": "https://tracksnack.live",
+                "icon": "https://tracksnack.live/tracksnack.png",
+                "size": "72",
+                "idle_text": "TrackSnack"
+              }
             }
           ]
-        },
-        {
-          "type": "widget",
-          "widget": "connection_timer"
         },
         {
           "type": "widget",
@@ -331,17 +298,204 @@
         },
         {
           "type": "widget",
-          "widget": "session_chip"
+          "widget": "selection_bar"
         },
         {
-          "type": "widget",
-          "widget": "selection_bar"
+          "type": "list",
+          "url": "local:subscriptions",
+          "fill": "width",
+          "spacing": 10,
+          "children": [
+            {
+              "type": "card",
+              "fill": "width",
+              "padding": 16,
+              "radius": 24,
+              "bg": "#FFFFFF",
+              "spacing": 12,
+              "children": [
+                {
+                  "type": "row",
+                  "fill": "width",
+                  "align": "center",
+                  "spacing": 4,
+                  "children": [
+                    {
+                      "type": "icon",
+                      "icon": "infinity",
+                      "size": 34,
+                      "show_if": "{{item.unlimited}}==1"
+                    },
+                    {
+                      "type": "icon",
+                      "icon": "{{item.plan_icon}}",
+                      "size": 34,
+                      "show_if": "{{item.unlimited}}!=1"
+                    },
+                    {
+                      "type": "spacer",
+                      "weight": 1
+                    },
+                    {
+                      "type": "icon_button",
+                      "icon": "bolt",
+                      "size": 24,
+                      "action": {
+                        "name": "auto_connect"
+                      }
+                    },
+                    {
+                      "type": "icon_button",
+                      "icon": "speed",
+                      "size": 24,
+                      "action": {
+                        "name": "ping_servers"
+                      }
+                    },
+                    {
+                      "type": "icon_button",
+                      "icon": "antenna",
+                      "size": 24,
+                      "show_if": "{{vpn_connected}}==1",
+                      "action": {
+                        "name": "open_session"
+                      }
+                    },
+                    {
+                      "type": "icon_button",
+                      "icon": "antenna",
+                      "size": 24,
+                      "color": "#B5B5B5",
+                      "show_if": "{{vpn_connected}}!=1"
+                    },
+                    {
+                      "type": "icon_button",
+                      "icon": "refresh",
+                      "size": 24,
+                      "action": {
+                        "name": "refresh_subscriptions"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "fill": "width",
+                  "align": "center",
+                  "spacing": 8,
+                  "children": [
+                    {
+                      "type": "row",
+                      "align": "center",
+                      "spacing": 6,
+                      "bg": "#F1EFE8",
+                      "radius": 16,
+                      "padding_h": 10,
+                      "padding_v": 5,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "icon": "calendar",
+                          "size": 15,
+                          "color": "#111111"
+                        },
+                        {
+                          "type": "text",
+                          "size": 12,
+                          "bold": true,
+                          "text": "{{item.updated}}"
+                        },
+                        {
+                          "type": "spacer",
+                          "width": 4
+                        },
+                        {
+                          "type": "icon",
+                          "icon": "timer",
+                          "size": 15,
+                          "color": "#111111"
+                        },
+                        {
+                          "type": "text",
+                          "size": 12,
+                          "bold": true,
+                          "text": "{{item.interval}}"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "row",
+                      "align": "center",
+                      "spacing": 6,
+                      "bg": "#F1EFE8",
+                      "radius": 16,
+                      "padding_h": 10,
+                      "padding_v": 5,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "icon": "expiry",
+                          "size": 15,
+                          "color": "#111111"
+                        },
+                        {
+                          "type": "text",
+                          "size": 12,
+                          "bold": true,
+                          "text": "{{item.expires}}"
+                        }
+                      ],
+                      "show_if": "{{item.expires}}!="
+                    }
+                  ]
+                },
+                {
+                  "type": "progress",
+                  "value": "{{item.left_pct}}",
+                  "max": "100",
+                  "size": 12,
+                  "color": "{{item.traffic_color}}",
+                  "show_if": "{{item.unlimited}}!=1"
+                },
+                {
+                  "type": "progress",
+                  "value": "0",
+                  "max": "100",
+                  "size": 6,
+                  "show_if": "{{item.unlimited}}==1"
+                },
+                {
+                  "type": "text",
+                  "size": 13,
+                  "color": "onSurfaceVariant",
+                  "show_if": "{{item.unlimited}}!=1",
+                  "i18n": {
+                    "ru": "осталось {{item.left_text}} из {{item.total}}",
+                    "en": "{{item.left_text}} left of {{item.total}}"
+                  }
+                },
+                {
+                  "type": "text",
+                  "size": 13,
+                  "color": "onSurfaceVariant",
+                  "fill": "width",
+                  "align": "center",
+                  "show_if": "{{item.unlimited}}==1",
+                  "i18n": {
+                    "ru": "израсходовано {{item.used}}",
+                    "en": "used {{item.used}}"
+                  }
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "widget",
           "widget": "server_list",
           "options": {
-            "hide_add": "always"
+            "hide_add": "always",
+            "plain_groups": "1"
           }
         },
         {
@@ -369,67 +523,34 @@
           "spacing": 12,
           "children": [
             {
-              "type": "list",
-              "url": "/v1/me/vpn/first-month-offer",
+              "type": "row",
               "fill": "width",
-              "when": {
-                "logged_in": true
-              },
+              "arrange": "between",
+              "align": "center",
+              "padding_h": 8,
               "children": [
                 {
-                  "type": "card",
-                  "fill": "width",
-                  "padding": 16,
-                  "spacing": 8,
-                  "bg": "#FFF0B8",
-                  "show_if": "{{item.available}}",
-                  "children": [
-                    {
-                      "type": "text",
-                      "i18n": {
-                        "ru": "Первый месяц — {{item.price_rub}} ₽",
-                        "en": "First month — {{item.price_rub}} ₽"
-                      },
-                      "style": "title",
-                      "bold": true,
-                      "size": 18
-                    },
-                    {
-                      "type": "text",
-                      "i18n": {
-                        "ru": "вместо {{item.full_price_rub}} ₽ · один раз на аккаунт",
-                        "en": "instead of {{item.full_price_rub}} ₽ · once per account"
-                      },
-                      "size": 13,
-                      "color": "onSurfaceVariant"
-                    },
-                    {
-                      "type": "button",
-                      "fill": "width",
-                      "bg": "#111111",
-                      "color": "#FFFFFF",
-                      "icon": "bolt",
-                      "i18n": {
-                        "ru": "Подключить",
-                        "en": "Activate"
-                      },
-                      "action": {
-                        "name": "api",
-                        "url": "/v1/me/vpn/trial-activate",
-                        "success_text": "Готово: первый месяц подключён, подписка уже в приложении.",
-                        "then": {
-                          "name": "refresh_account"
-                        }
-                      },
-                      "radius": 24
-                    }
-                  ]
+                  "type": "widget",
+                  "widget": "connection_timer",
+                  "options": {
+                    "style": "flip",
+                    "card": "#FFFFFF",
+                    "ink": "#000000",
+                    "shadow": "#000000",
+                    "fx": ""
+                  }
+                },
+                {
+                  "type": "widget",
+                  "widget": "radio",
+                  "options": {
+                    "url": "https://tracksnack.live",
+                    "icon": "https://tracksnack.live/tracksnack.png",
+                    "size": "72",
+                    "idle_text": "TrackSnack"
+                  }
                 }
               ]
-            },
-            {
-              "type": "widget",
-              "widget": "connection_timer"
             },
             {
               "type": "widget",
@@ -514,10 +635,6 @@
             },
             {
               "type": "widget",
-              "widget": "session_chip"
-            },
-            {
-              "type": "widget",
               "widget": "connection_status"
             }
           ]
@@ -544,10 +661,201 @@
                   "widget": "selection_bar"
                 },
                 {
+                  "type": "list",
+                  "url": "local:subscriptions",
+                  "fill": "width",
+                  "spacing": 10,
+                  "children": [
+                    {
+                      "type": "card",
+                      "fill": "width",
+                      "padding": 16,
+                      "radius": 24,
+                      "bg": "#FFFFFF",
+                      "spacing": 12,
+                      "children": [
+                        {
+                          "type": "row",
+                          "fill": "width",
+                          "align": "center",
+                          "spacing": 4,
+                          "children": [
+                            {
+                              "type": "icon",
+                              "icon": "infinity",
+                              "size": 34,
+                              "show_if": "{{item.unlimited}}==1"
+                            },
+                            {
+                              "type": "icon",
+                              "icon": "{{item.plan_icon}}",
+                              "size": 34,
+                              "show_if": "{{item.unlimited}}!=1"
+                            },
+                            {
+                              "type": "spacer",
+                              "weight": 1
+                            },
+                            {
+                              "type": "icon_button",
+                              "icon": "bolt",
+                              "size": 24,
+                              "action": {
+                                "name": "auto_connect"
+                              }
+                            },
+                            {
+                              "type": "icon_button",
+                              "icon": "speed",
+                              "size": 24,
+                              "action": {
+                                "name": "ping_servers"
+                              }
+                            },
+                            {
+                              "type": "icon_button",
+                              "icon": "antenna",
+                              "size": 24,
+                              "show_if": "{{vpn_connected}}==1",
+                              "action": {
+                                "name": "open_session"
+                              }
+                            },
+                            {
+                              "type": "icon_button",
+                              "icon": "antenna",
+                              "size": 24,
+                              "color": "#B5B5B5",
+                              "show_if": "{{vpn_connected}}!=1"
+                            },
+                            {
+                              "type": "icon_button",
+                              "icon": "refresh",
+                              "size": 24,
+                              "action": {
+                                "name": "refresh_subscriptions"
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "row",
+                          "fill": "width",
+                          "align": "center",
+                          "spacing": 8,
+                          "children": [
+                            {
+                              "type": "row",
+                              "align": "center",
+                              "spacing": 6,
+                              "bg": "#F1EFE8",
+                              "radius": 16,
+                              "padding_h": 10,
+                              "padding_v": 5,
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "icon": "calendar",
+                                  "size": 15,
+                                  "color": "#111111"
+                                },
+                                {
+                                  "type": "text",
+                                  "size": 12,
+                                  "bold": true,
+                                  "text": "{{item.updated}}"
+                                },
+                                {
+                                  "type": "spacer",
+                                  "width": 4
+                                },
+                                {
+                                  "type": "icon",
+                                  "icon": "timer",
+                                  "size": 15,
+                                  "color": "#111111"
+                                },
+                                {
+                                  "type": "text",
+                                  "size": 12,
+                                  "bold": true,
+                                  "text": "{{item.interval}}"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "row",
+                              "align": "center",
+                              "spacing": 6,
+                              "bg": "#F1EFE8",
+                              "radius": 16,
+                              "padding_h": 10,
+                              "padding_v": 5,
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "icon": "expiry",
+                                  "size": 15,
+                                  "color": "#111111"
+                                },
+                                {
+                                  "type": "text",
+                                  "size": 12,
+                                  "bold": true,
+                                  "text": "{{item.expires}}"
+                                }
+                              ],
+                              "show_if": "{{item.expires}}!="
+                            }
+                          ]
+                        },
+                        {
+                          "type": "progress",
+                          "value": "{{item.left_pct}}",
+                          "max": "100",
+                          "size": 12,
+                          "color": "{{item.traffic_color}}",
+                          "show_if": "{{item.unlimited}}!=1"
+                        },
+                        {
+                          "type": "progress",
+                          "value": "0",
+                          "max": "100",
+                          "size": 6,
+                          "show_if": "{{item.unlimited}}==1"
+                        },
+                        {
+                          "type": "text",
+                          "size": 13,
+                          "color": "onSurfaceVariant",
+                          "show_if": "{{item.unlimited}}!=1",
+                          "i18n": {
+                            "ru": "осталось {{item.left_text}} из {{item.total}}",
+                            "en": "{{item.left_text}} left of {{item.total}}"
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "size": 13,
+                          "color": "onSurfaceVariant",
+                          "fill": "width",
+                          "align": "center",
+                          "show_if": "{{item.unlimited}}==1",
+                          "i18n": {
+                            "ru": "израсходовано {{item.used}}",
+                            "en": "used {{item.used}}"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
                   "type": "widget",
                   "widget": "server_list",
                   "options": {
-                    "hide_add": "always"
+                    "hide_add": "always",
+                    "plain_groups": "1"
                   }
                 },
                 {
