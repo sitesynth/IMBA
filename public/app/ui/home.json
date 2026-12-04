@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "rev": 120,
+  "rev": 121,
   "screen": "home",
   "top": [
     {
@@ -370,8 +370,8 @@
                         }
                       ],
                       "width": 130,
-                      "padding_start": 20,
-                      "padding_end": 12
+                      "padding_start": 24,
+                      "padding_end": 8
                     },
                     {
                       "type": "icon_button",
@@ -751,8 +751,8 @@
                                 }
                               ],
                               "width": 130,
-                              "padding_start": 20,
-                              "padding_end": 12
+                              "padding_start": 24,
+                              "padding_end": 8
                             },
                             {
                               "type": "icon_button",
