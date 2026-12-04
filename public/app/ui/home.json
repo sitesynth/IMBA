@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "rev": 114,
+  "rev": 115,
   "screen": "home",
   "top": [
     {
@@ -407,8 +407,7 @@
                         "name": "refresh_subscriptions"
                       }
                     }
-                  ],
-                  "padding_start": 16
+                  ]
                 },
                 {
                   "type": "row",
@@ -792,8 +791,7 @@
                                 "name": "refresh_subscriptions"
                               }
                             }
-                          ],
-                          "padding_start": 16
+                          ]
                         },
                         {
                           "type": "row",
