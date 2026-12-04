@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "rev": 117,
+  "rev": 118,
   "screen": "home",
   "top": [
     {
@@ -318,7 +318,6 @@
                   "type": "row",
                   "fill": "width",
                   "align": "center",
-                  "spacing": 4,
                   "children": [
                     {
                       "type": "icon",
@@ -334,11 +333,8 @@
                     },
                     {
                       "type": "row",
-                      "weight": 1,
                       "align": "center",
                       "spacing": 8,
-                      "padding_start": 36,
-                      "padding_end": 6,
                       "show_if": "{{radio_available}}==1",
                       "action": {
                         "name": "open_radio",
@@ -370,12 +366,8 @@
                           "weight": 1,
                           "marquee": true
                         }
-                      ]
-                    },
-                    {
-                      "type": "spacer",
-                      "weight": 1,
-                      "show_if": "{{radio_available}}!=1"
+                      ],
+                      "width": 130
                     },
                     {
                       "type": "icon_button",
@@ -417,7 +409,8 @@
                         "name": "refresh_subscriptions"
                       }
                     }
-                  ]
+                  ],
+                  "arrange": "between"
                 },
                 {
                   "type": "row",
@@ -702,7 +695,6 @@
                           "type": "row",
                           "fill": "width",
                           "align": "center",
-                          "spacing": 4,
                           "children": [
                             {
                               "type": "icon",
@@ -718,11 +710,8 @@
                             },
                             {
                               "type": "row",
-                              "weight": 1,
                               "align": "center",
                               "spacing": 8,
-                              "padding_start": 36,
-                              "padding_end": 6,
                               "show_if": "{{radio_available}}==1",
                               "action": {
                                 "name": "open_radio",
@@ -754,12 +743,8 @@
                                   "weight": 1,
                                   "marquee": true
                                 }
-                              ]
-                            },
-                            {
-                              "type": "spacer",
-                              "weight": 1,
-                              "show_if": "{{radio_available}}!=1"
+                              ],
+                              "width": 130
                             },
                             {
                               "type": "icon_button",
@@ -801,7 +786,8 @@
                                 "name": "refresh_subscriptions"
                               }
                             }
-                          ]
+                          ],
+                          "arrange": "between"
                         },
                         {
                           "type": "row",
