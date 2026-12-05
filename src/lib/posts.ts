@@ -13,6 +13,7 @@ export type Post = {
 export const posts: Post[] = [
   {
     slug: 'imba-app-macos',
+    ogImage: 'https://www.imba.live/blog/imba-app-macos.jpg',
     title: 'IMBA Landed on Mac: Our Own App Is Here',
     excerpt: 'Thick borders, hard shadows and one big button. The IMBA app for macOS is out, and our own replacement for Happ on Android, iOS and Windows is next.',
     category: 'News',

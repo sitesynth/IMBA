@@ -10,7 +10,10 @@ import { ImbaMacApp } from '@/components/ImbaMacApp'
 import { SITE_URL } from '@/lib/site'
 
 const COVERS: Record<string, () => React.ReactNode> = {
-  'imba-app-macos': () => <ImbaMacApp locale="en" big />,
+  'imba-app-macos': () => (<>
+    <img src="/blog/imba-app-macos.jpg" alt="IMBA is now on Mac: our own macOS app" width={1600} height={900} className="w-full mb-6" style={{ border: '2px solid var(--ink)', boxShadow: '5px 5px 0 0 var(--ink)' }} />
+    <ImbaMacApp locale="en" big />
+  </>),
   'vpn-na-kompyutere': () => <VpnKompyuterCover />,
   'vpn-russia-2026': () => (
     // eslint-disable-next-line @next/next/no-img-element
