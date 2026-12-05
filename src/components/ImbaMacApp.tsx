@@ -1,0 +1,45 @@
+import { Download } from 'lucide-react'
+
+const RELEASE = 'https://github.com/sitesynth/imba-client/releases/latest/download'
+export const IMBA_MAC_URLS = {
+  arm: `${RELEASE}/IMBA-macOS-AppleSilicon.dmg`,
+  intel: `${RELEASE}/IMBA-macOS-Intel.dmg`,
+}
+
+export function ImbaMacApp({ locale = 'en', big = false }: { locale?: string; big?: boolean }) {
+  const ru = locale !== 'en'
+  return (
+    <div
+      className={`rounded-2xl ${big ? 'p-6 md:p-8' : 'p-4'}`}
+      style={{ background: 'var(--yellow)', border: '2px solid var(--ink)', boxShadow: '5px 5px 0 0 var(--ink)' }}
+    >
+      <div className="flex items-center gap-2 mb-2">
+        <span className="chip" style={{ background: 'var(--paper)', borderColor: 'var(--ink)' }}>
+          {ru ? 'Новинка' : 'New'}
+        </span>
+        <span className="text-xs font-extrabold uppercase tracking-widest text-ink/60">macOS</span>
+      </div>
+      <p className={`font-black leading-tight mb-1.5 ${big ? 'text-2xl md:text-3xl' : 'text-lg'}`}>
+        {ru ? 'Своё приложение IMBA для Mac' : 'The IMBA app for Mac'}
+      </p>
+      <p className="text-sm text-ink/75 leading-relaxed mb-4">
+        {ru
+          ? 'Входите в аккаунт, подписка подтягивается сама. Одна кнопка, и весь Mac идёт через VPN.'
+          : 'Sign in and your subscription loads itself. One button and your whole Mac goes through the VPN.'}
+      </p>
+      <div className="flex gap-2 flex-wrap mb-3">
+        <a href={IMBA_MAC_URLS.arm} className="flex items-center gap-1.5 pill pill-ink pill-sm w-fit text-xs">
+          <Download className="w-3.5 h-3.5" strokeWidth={2.5} /> Apple Silicon (M1–M4)
+        </a>
+        <a href={IMBA_MAC_URLS.intel} className="flex items-center gap-1.5 pill pill-paper pill-sm w-fit text-xs" style={{ border: '2px solid var(--ink)' }}>
+          <Download className="w-3.5 h-3.5" strokeWidth={2.5} /> Intel
+        </a>
+      </div>
+      <p className="text-xs font-bold text-ink/60">
+        {ru
+          ? 'Скоро: своё приложение вместо Happ на Android, iOS и Windows.'
+          : 'Coming soon: our own app instead of Happ on Android, iOS and Windows.'}
+      </p>
+    </div>
+  )
+}

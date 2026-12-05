@@ -12,6 +12,58 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: 'imba-app-macos',
+    title: 'IMBA Landed on Mac: Our Own App Is Here',
+    excerpt: 'Thick borders, hard shadows and one big button. The IMBA app for macOS is out, and our own replacement for Happ on Android, iOS and Windows is next.',
+    category: 'News',
+    categoryColor: 'var(--yellow)',
+    date: 'December 5, 2026',
+    readTime: '3 min',
+    content: `
+IMBA now has its own apps, and macOS goes first. No third-party client, no copying links: sign in, and the app does the rest.
+
+## What is inside
+
+- **Our own IMBA client**, no Happ needed on your Mac
+- **System tunnel:** press one button and your whole Mac goes through the VPN
+- **Sign in with your account:** your subscription and servers load themselves
+- **The same look as your IMBA dashboard**
+
+## How to install
+
+1. Download the .dmg for your Mac: **Apple Silicon** (M1–M4) or **Intel**. Not sure which one? Apple menu → About This Mac → Chip.
+2. Open the .dmg and drag IMBA to your **Applications** folder. Launch it from there: from the .dmg or Downloads the tunnel will not start.
+3. Launch IMBA, sign in with your IMBA account and press the big button.
+
+## macOS permissions (one time)
+
+The IMBA tunnel runs as a macOS system extension. Apple requires the user to allow such an extension once. The first time you connect:
+
+1. A **"System Extension Blocked"** alert appears. Click **"Open System Settings"**.
+2. **macOS 15 Sequoia and later:** System Settings → **General** → **Login Items & Extensions** → **Network Extensions** (the ⓘ button) → turn **IMBA** on.
+3. **macOS 13–14:** System Settings → **Privacy & Security** → scroll down to "System software from developer … was blocked" → **Allow**.
+4. Enter your Mac password or use Touch ID.
+5. An **"IMBA Would Like to Add VPN Configurations"** alert appears. Click **"Allow"**.
+6. Go back to IMBA and press the button again.
+
+macOS will not ask again.
+
+**Why didn't Happ ask for this?** By default Happ on Mac just sets a system proxy: browsers follow it, but not every app does. For TUN mode it installs its own root service through a password prompt. IMBA uses Apple's official system tunnel (Network Extension): all Mac traffic goes through it, with no root service. The price is one approval in Settings.
+
+**Not connecting?** Check that IMBA is in Applications. If the permission alert closed, open the settings from steps 2–3 manually.
+
+## Why we look like this
+
+Most VPNs look like a submarine control panel: dark blue background, neon padlocks and the word "protection" in every corner. We wanted the opposite: a VPN that looks like a bright poster, not an alarm button.
+
+That is how the IMBA dashboard got its cream background, thick black borders and hard shadows that nobody bothered to blur. The style is called **neo-brutalism**. Buttons look like buttons, and you actually want to press them. Now the same style lives in the app.
+
+## What is next
+
+Our own app is coming to **Android, iOS and Windows** to replace Happ. Until then, Happ keeps working as before: your subscription link in the dashboard stays the same.
+`,
+  },
+  {
     slug: 'vpn-na-kompyutere',
     title: 'How to Set Up a VPN on Windows and macOS (2026 Guide)',
     excerpt: 'Step-by-step guide to installing IMBA VPN on Windows or macOS using the Happ app. VLESS Reality protocol, 5-minute setup, first month for $0.56.',

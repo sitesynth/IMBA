@@ -6,9 +6,11 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { Logo } from '@/components/Logo'
 import { posts, getPost } from '@/lib/posts'
 import { VpnKompyuterCover } from '@/components/blog/VpnKompyuterCover'
+import { ImbaMacApp } from '@/components/ImbaMacApp'
 import { SITE_URL } from '@/lib/site'
 
 const COVERS: Record<string, () => React.ReactNode> = {
+  'imba-app-macos': () => <ImbaMacApp locale="en" big />,
   'vpn-na-kompyutere': () => <VpnKompyuterCover />,
   'vpn-russia-2026': () => (
     // eslint-disable-next-line @next/next/no-img-element

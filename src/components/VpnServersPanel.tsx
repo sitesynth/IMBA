@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Zap, Smartphone, Download, Link, Terminal, Moon } from 'lucide-react'
 import { CopyButton } from '@/components/CopyButton'
 import { LivePing } from '@/components/LivePing'
+import { ImbaMacApp } from '@/components/ImbaMacApp'
 import type { VpnServer } from '@/lib/types'
 import { useLocale } from '@/lib/useLocale'
 import { t, type TKey } from '@/lib/t'
@@ -319,6 +320,10 @@ export function VpnServersPanel({ servers, vlessMap, serverKey, hasActive, wdttL
                 <Download className="w-3.5 h-3.5" strokeWidth={2.5} />
                 {locale === 'en' ? 'Install in Happ, one tap' : 'Установить в Happ одним тапом'}
               </a>
+
+              <div className="mb-5">
+                <ImbaMacApp locale={locale} />
+              </div>
 
               <ol className="space-y-4 text-sm font-semibold text-ink/70 mb-4">
                 <li className="flex items-start gap-2">
