@@ -4,7 +4,7 @@ import { CopyButton } from '@/components/CopyButton'
 // Telegram MTProto proxy (fake-TLS): Russian entry -> tunnel -> Geneva.
 // Change the host here to move every cabinet at once.
 const TG_PROXY = {
-  server: '194.32.230.128',
+  server: '171.22.239.237',
   port: '443',
   secret: 'ee732b54881377bf1aec5e7197db62004663646e332e6d656d627269612e7275',
 }
