@@ -5,6 +5,7 @@ import { Zap, Smartphone, Download, Link, Terminal, Moon } from 'lucide-react'
 import { CopyButton } from '@/components/CopyButton'
 import { LivePing } from '@/components/LivePing'
 import { ImbaMacApp } from '@/components/ImbaMacApp'
+import { TelegramProxy } from '@/components/TelegramProxy'
 import type { VpnServer } from '@/lib/types'
 import { useLocale } from '@/lib/useLocale'
 import { t, type TKey } from '@/lib/t'
@@ -266,6 +267,9 @@ export function VpnServersPanel({ servers, vlessMap, serverKey, hasActive, wdttL
 
   return (
     <>
+      {/* Telegram proxy — always visible, no subscription needed */}
+      <TelegramProxy locale={locale} />
+
       {/* WDTT panel — only when subscribed */}
       {hasActive && serverKey && selectedPanel === 'wdtt' && (
         <div className="panel" style={{ background: 'var(--paper)' }}>
