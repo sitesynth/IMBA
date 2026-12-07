@@ -1,21 +1,19 @@
 import { Send } from 'lucide-react'
 import { CopyButton } from '@/components/CopyButton'
 
-// Telegram MTProto proxy (fake-TLS): Russian entry -> tunnel -> Geneva.
+// Telegram WEB proxy: hides MTProto inside HTTPS WebSocket, bypasses deep-packet filtering.
 // Change the host here to move every cabinet at once.
 const TG_PROXY = {
-  server: '171.22.239.237',
-  port: '443',
-  secret: 'ee732b54881377bf1aec5e7197db62004663646e332e6d656d627269612e7275',
+  server: 'chat.membria.ru',
+  secret: '56c8665edf234fd5ca94d18e2580cce5',
 }
-export const TG_PROXY_URL = `https://t.me/proxy?server=${TG_PROXY.server}&port=${TG_PROXY.port}&secret=${TG_PROXY.secret}`
+export const TG_PROXY_URL = `https://t.me/webproxy?server=${TG_PROXY.server}&secret=${TG_PROXY.secret}`
 
 /** Free Telegram proxy block. Always visible in the cabinet, subscription not required. */
 export function TelegramProxy({ locale = 'ru' }: { locale?: string }) {
   const ru = locale !== 'en'
   const rows: [string, string][] = [
     [ru ? 'Сервер' : 'Server', TG_PROXY.server],
-    [ru ? 'Порт' : 'Port', TG_PROXY.port],
     [ru ? 'Секрет' : 'Secret', TG_PROXY.secret],
   ]
   return (
@@ -48,7 +46,7 @@ export function TelegramProxy({ locale = 'ru' }: { locale?: string }) {
       </ol>
       <details className="rounded-xl px-3 py-2" style={{ background: 'var(--paper)', border: '2px solid var(--ink)' }}>
         <summary className="text-xs font-extrabold cursor-pointer">
-          {ru ? 'Ввести вручную: Настройки → Данные → Прокси → MTProto' : 'Enter manually: Settings → Data → Proxy → MTProto'}
+          {ru ? 'Ввести вручную: Настройки → Данные → Прокси → Веб-прокси' : 'Enter manually: Settings → Data → Proxy → Web proxy'}
         </summary>
         <div className="mt-3 space-y-2">
           {rows.map(([label, value]) => (
@@ -59,7 +57,7 @@ export function TelegramProxy({ locale = 'ru' }: { locale?: string }) {
             </div>
           ))}
           <p className="text-xs font-bold text-ink/60">
-            {ru ? 'Логин и пароль не нужны, тип прокси: MTProto.' : 'No login or password needed, proxy type: MTProto.'}
+            {ru ? 'Логин и пароль не нужны, тип прокси: Веб-прокси.' : 'No login or password needed, proxy type: Web proxy.'}
           </p>
         </div>
       </details>
