@@ -878,3 +878,42 @@ export function setSupportStatus(ticketId: string, status: string) {
     { method: "PATCH", body: JSON.stringify({ status }) },
   )
 }
+
+// ── Announcements: posts to the Telegram channels and DMs to bot subscribers ──
+export interface AnnouncementTarget {
+  id: string
+  kind: 'channel' | 'dm'
+  label: string
+  bot: string
+  candidates: number | null
+}
+
+export type AnnouncementResult =
+  | { kind: 'channel'; message_id: number; url: string }
+  | { kind: 'test'; sent: boolean }
+  | { kind: 'dm'; job_id: string; total: number }
+
+export interface AnnouncementJob {
+  id: string
+  target: string
+  total: number
+  sent: number
+  skipped: number
+  failed: number
+  done: boolean
+}
+
+export function getAnnouncementTargets() {
+  return adminReq<AnnouncementTarget[]>("/v1/admin/announcements/targets")
+}
+
+export function sendAnnouncement(target: string, text: string, testChatId?: string) {
+  return adminReq<AnnouncementResult>("/v1/admin/announcements/send", {
+    method: "POST",
+    body: JSON.stringify({ target, text, test_chat_id: testChatId || null }),
+  })
+}
+
+export function getAnnouncementJob(id: string) {
+  return adminReq<AnnouncementJob>(`/v1/admin/announcements/jobs/${id}`)
+}

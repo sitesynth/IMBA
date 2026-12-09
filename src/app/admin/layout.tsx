@@ -7,7 +7,7 @@ import { useResizableWidth } from '@/lib/useResizableWidth'
 import { useResizableTableColumns } from '@/lib/useResizableTableColumns'
 import {
   Activity, ArrowLeftRight, BarChart3, Bell, CreditCard, FileText, KeyRound, Layers, LifeBuoy, LogOut, Megaphone,
-  Repeat, Server, Share2, Shield, ShoppingBag, Smartphone, Tags, Ticket, Users, Wallet, X,
+  Repeat, Send, Server, Share2, Shield, ShoppingBag, Smartphone, Tags, Ticket, Users, Wallet, X,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -29,6 +29,7 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
       { href: '/admin/buyers', label: 'Покупатели', icon: ShoppingBag },
       { href: '/admin/support', label: 'Поддержка', icon: LifeBuoy },
       { href: '/admin/notifications', label: 'Уведомления', icon: Bell },
+      { href: '/admin/announcements', label: 'Объявления', icon: Send },
     ],
   },
   {

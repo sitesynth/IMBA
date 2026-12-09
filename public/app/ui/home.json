@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "rev": 122,
+  "rev": 123,
   "screen": "home",
   "top": [
     {
@@ -145,7 +145,10 @@
               "icon": "close",
               "when": {
                 "platform": [
-                  "desktop"
+                  "desktop",
+                  "android",
+                  "ios",
+                  "windows"
                 ]
               },
               "i18n": {
@@ -1147,7 +1150,10 @@
     "when": {
       "logged_in": false,
       "platform": [
-        "desktop"
+        "desktop",
+        "android",
+        "ios",
+        "windows"
       ]
     },
     "auth_screens": [
