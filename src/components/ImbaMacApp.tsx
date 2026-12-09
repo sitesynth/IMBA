@@ -32,7 +32,7 @@ export function ImbaMacApp({ locale = 'en', big = false }: { locale?: string; bi
       </p>
       <div className="flex gap-2 flex-wrap mb-3">
         <a href={IMBA_MAC_URLS.arm} className="flex items-center gap-1.5 pill pill-ink pill-sm w-fit text-xs">
-          <Download className="w-3.5 h-3.5" strokeWidth={2.5} /> Apple Silicon (M1–M4)
+          <Download className="w-3.5 h-3.5" strokeWidth={2.5} /> Apple Silicon (M1 и новее)
         </a>
         <a href={IMBA_MAC_URLS.intel} className="flex items-center gap-1.5 pill pill-paper pill-sm w-fit text-xs" style={{ border: '2px solid var(--ink)' }}>
           <Download className="w-3.5 h-3.5" strokeWidth={2.5} /> Intel
