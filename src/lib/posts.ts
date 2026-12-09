@@ -12,1281 +12,899 @@ export type Post = {
 
 export const posts: Post[] = [
   {
-    slug: 'imba-app-macos',
-    ogImage: 'https://www.imba.live/blog/imba-app-macos.jpg',
-    title: 'IMBA Landed on Mac: Our Own App Is Here',
-    excerpt: 'Thick borders, hard shadows and one big button. The IMBA app for macOS is out, and our own replacement for Happ on Android, iOS and Windows is next.',
-    category: 'News',
+    slug: 'telega-vsegda-edet',
+    ogImage: 'https://www.imba.run/blog/telega-vsegda-edet.jpg',
+    title: 'Телега всегда едет: как починить Telegram без VPN',
+    excerpt: 'Telegram тупит, грузит вечно или не подключается? Бесплатный прокси в личном кабинете IMBA работает без VPN и без подписки. Одна кнопка, минута настройки.',
+    category: 'Инструкции',
     categoryColor: 'var(--yellow)',
-    date: 'December 5, 2026',
-    readTime: '3 min',
+    date: '7 декабря 2026',
+    readTime: '2 мин',
     content: `
-IMBA now has its own apps, and macOS goes first. No third-party client, no copying links: sign in, and the app does the rest.
+Знакомая картина: открываешь Telegram, а он «Подключение…» и крутит колёсико. Сообщения доходят через раз, картинки грузятся как в 2003-м. Телега вроде едет, но по ухабам российского интернета, и хорошо, если не сломает колесо.
 
-## What is inside
+Мы сделали так, чтобы **Telegram ехал всегда**, даже когда VPN выключен и даже если у вас нет подписки IMBA.
 
-- **Our own IMBA client**, no Happ needed on your Mac
-- **System tunnel:** press one button and your whole Mac goes through the VPN
-- **Sign in with your account:** your subscription and servers load themselves
-- **The same look as your IMBA dashboard**
+## Что это такое
 
-## How to install
+Бесплатный **прокси для Telegram**. Он работает только для самого Telegram: остальной интернет на телефоне идёт как обычно, VPN включать не нужно. Прокси ставится в одно нажатие, никаких приложений и конфигов.
 
-1. Download the .dmg for your Mac: **Apple Silicon** (M1–M4) or **Intel**. Not sure which one? Apple menu → About This Mac → Chip.
-2. Open the .dmg and drag IMBA to your **Applications** folder. Launch it from there: from the .dmg or Downloads the tunnel will not start.
-3. Launch IMBA, sign in with your IMBA account and press the big button.
+## Как подключить за минуту
 
-## macOS permissions (one time)
+1. Зайди в [личный кабинет IMBA](/dashboard/vpn). Если аккаунта нет, регистрация занимает полминуты.
+2. В самом верху страницы найди жёлтый блок **«Телега всегда едет»**. Он виден всем, оплаченная подписка не нужна.
+3. Нажми кнопку **«Подключить прокси в Telegram»** на телефоне, где стоит Telegram.
+4. В окне Telegram выбери **«Подключить прокси»**.
 
-The IMBA tunnel runs as a macOS system extension. Apple requires the user to allow such an extension once. The first time you connect:
+Готово. Рядом с чатами появится значок щита: Telegram едет через прокси.
 
-1. A **"System Extension Blocked"** alert appears. Click **"Open System Settings"**.
-2. **macOS 15 Sequoia and later:** System Settings → **General** → **Login Items & Extensions** → **Network Extensions** (the ⓘ button) → turn **IMBA** on.
-3. **macOS 13–14:** System Settings → **Privacy & Security** → scroll down to "System software from developer … was blocked" → **Allow**.
-4. Enter your Mac password or use Touch ID.
-5. An **"IMBA Would Like to Add VPN Configurations"** alert appears. Click **"Allow"**.
-6. Go back to IMBA and press the button again.
+## Если кнопка не открывается
 
-macOS will not ask again.
+Бывает, что браузер не передаёт ссылку в Telegram. Тогда в том же блоке раскрой пункт **«Ввести вручную»** и скопируй два поля: сервер и секрет. В Telegram: **Настройки → Данные и память → Прокси → Добавить прокси → Веб-прокси**. Логин и пароль не нужны.
 
-**Why didn't Happ ask for this?** By default Happ on Mac just sets a system proxy: browsers follow it, but not every app does. For TUN mode it installs its own root service through a password prompt. IMBA uses Apple's official system tunnel (Network Extension): all Mac traffic goes through it, with no root service. The price is one approval in Settings.
+## Зачем прокси, если есть VPN
 
-**Not connecting?** Check that IMBA is in Applications. If the permission alert closed, open the settings from steps 2–3 manually.
+VPN гоняет через себя весь трафик, а Telegram нужно немного: чаты, голосовые, пару картинок. Прокси проще и легче, не садит батарею и не мешает банковским приложениям, которым VPN не нравится. А если VPN у вас всё же есть, прокси остаётся запасным путём на случай, когда что-то пошло не так.
 
-## Why we look like this
+## Это правда бесплатно?
 
-Most VPNs look like a submarine control panel: dark blue background, neon padlocks and the word "protection" in every corner. We wanted the opposite: a VPN that looks like a bright poster, not an alarm button.
+Да. Прокси включён в личный кабинет для всех. Если понравится, как мы работаем, в кабинете там же лежит и VPN: первый месяц стоит 50 ₽.
 
-That is how the IMBA dashboard got its cream background, thick black borders and hard shadows that nobody bothered to blur. The style is called **neo-brutalism**. Buttons look like buttons, and you actually want to press them. Now the same style lives in the app.
+Телега всегда едет. Остальное доедем вместе.
+`,
+  },
+  {
+    slug: 'imba-app-macos',
+    ogImage: 'https://www.imba.run/blog/imba-app-macos.jpg',
+    title: 'IMBA заехала на Mac: своё приложение уже здесь',
+    excerpt: 'Толстые рамки, жёсткие тени и одна большая кнопка. Вышло приложение IMBA для macOS, а следом приедет своя замена Happ на Android, iOS и Windows.',
+    category: 'Новости',
+    categoryColor: 'var(--yellow)',
+    date: '5 декабря 2026',
+    readTime: '3 мин',
+    content: `
+У IMBA появляются свои приложения, и первым выходит **macOS**. Никаких сторонних клиентов и копирования ссылок: входишь в аккаунт, остальное приложение делает само.
 
-## What is next
+## Что внутри
 
-Our own app is coming to **Android, iOS and Windows** to replace Happ. Until then, Happ keeps working as before: your subscription link in the dashboard stays the same.
+- **Свой клиент IMBA**, Happ на Mac больше не нужен
+- **Системный туннель:** нажал одну кнопку, и весь Mac идёт через VPN
+- **Вход по аккаунту:** подписка и серверы подтягиваются сами
+- **Выглядит так же, как кабинет IMBA**
+
+## Как установить
+
+1. Скачай .dmg для своего Mac: **Apple Silicon** (M1–M4) или **Intel**. Не знаешь какой? Меню Apple → Об этом Mac → Чип.
+2. Открой .dmg и перетащи IMBA в папку **«Программы»**. Запускай именно оттуда: из .dmg или из «Загрузок» туннель не включится.
+3. Запусти IMBA, войди в аккаунт IMBA и нажми большую кнопку.
+
+## Разрешения macOS (один раз)
+
+Туннель IMBA работает как системное расширение macOS. Apple требует, чтобы такое расширение один раз разрешил сам пользователь. При первом подключении:
+
+1. Появится окно **«Системное расширение заблокировано»**. Нажми **«Открыть Системные настройки»**.
+2. **macOS 15 Sequoia и новее:** Системные настройки → **Основные** → **Объекты входа и расширения** → **Сетевые расширения** (кнопка ⓘ) → включи **IMBA**.
+3. **macOS 13–14:** Системные настройки → **Конфиденциальность и безопасность** → прокрути вниз до строки «Программное обеспечение разработчика … заблокировано» → **Разрешить**.
+4. Введи пароль Mac или приложи палец к Touch ID.
+5. Появится окно **«IMBA запрашивает разрешение на добавление конфигураций VPN»**. Нажми **«Разрешить»**.
+6. Вернись в IMBA и нажми кнопку ещё раз.
+
+Больше macOS спрашивать не будет.
+
+**Почему Happ такого не просил?** Happ на Mac по умолчанию просто прописывает системный прокси: его слушаются браузеры, но не все приложения. Для режима TUN он через окно с паролем ставит свою службу с правами root. IMBA использует официальный системный туннель Apple (Network Extension): через него идёт весь трафик Mac, без служб с правами root. Цена этому одно разрешение в Настройках.
+
+**Не включается?** Проверь, что IMBA лежит в «Программах». Если окно с разрешением закрылось, открой настройки по пунктам 2–3 вручную.
+
+## Почему мы так выглядим
+
+Почти все VPN похожи на пульт подводной лодки: тёмно-синий фон, неоновые замки и слово «защита» в каждом углу. Нам хотелось наоборот: чтобы VPN выглядел как яркий плакат, а не как тревожная кнопка.
+
+Так у кабинета IMBA появились кремовый фон, толстые чёрные рамки и тени, которые никто не стал размывать. Стиль называется **необрутализм**. Кнопки в нём похожи на кнопки, и их правда хочется нажать. Теперь этот стиль живёт и в приложении.
+
+## Что дальше
+
+Своё приложение приедет на **Android, iOS и Windows** и заменит Happ. А пока Happ работает как раньше: ссылка подписки в кабинете та же.
 `,
   },
   {
     slug: 'vpn-na-kompyutere',
-    title: 'How to Set Up a VPN on Windows and macOS (2026 Guide)',
-    excerpt: 'Step-by-step guide to installing IMBA VPN on Windows or macOS using the Happ app. VLESS Reality protocol, 5-minute setup, first month for $0.56.',
+    title: 'VPN на компьютер (Windows и macOS) — установка за 5 минут',
+    excerpt: 'Как установить VPN на компьютер с Windows или macOS в 2026 году: пошаговая инструкция с приложением Happ, протокол VLESS Reality, первый месяц 50 ₽.',
     category: 'VPN',
     categoryColor: 'var(--violet)',
-    date: 'July 11, 2026',
-    readTime: '5 min',
+    date: '11 июля 2026',
+    readTime: '5 мин',
     ogImage: 'https://www.imba.live/blog/og-vpn-na-kompyutere.png',
     content: `
-To install a VPN on your computer, download the Happ app for Windows or macOS, paste your IMBA subscription link, and disable Mux in server settings. The whole process takes 5 minutes, and the first month costs just $0.56.
+Чтобы установить VPN на компьютер, скачай приложение Happ для Windows или macOS, добавь в него ссылку подписки из кабинета IMBA и отключи Mux в настройках сервера. Весь процесс занимает 5 минут, первые 7 дней — бесплатно. Разбираем по шагам.
 
-## What you need
+## Что понадобится
 
-- A computer running Windows 10/11 or macOS
-- An IMBA account — sign up with just your email
-- 5 minutes
+- Компьютер на Windows 10/11 или macOS
+- Аккаунт IMBA — регистрация по email, карта не нужна
+- 5 минут времени
 
-Important: standard VPN protocols (OpenVPN, WireGuard) suffer from the same DPI blocking on desktop as on mobile. This guide is built around VLESS Reality — to your ISP, this traffic looks like ordinary HTTPS. For context, read our [protocol comparison guide](/blog/vpn-russia-2026).
+Важно: обычные VPN-протоколы (OpenVPN, WireGuard) на компьютере работают так же нестабильно, как на телефоне — DPI-системы распознают их на любом устройстве. Поэтому инструкция построена на VLESS Reality: для провайдера этот трафик неотличим от обычного HTTPS. Подробнее — в разборе <a href="/blog/vpn-russia-2026">какой VPN-протокол работает в России</a>.
 
-## Step 1. Create your account
+## Шаг 1. Зарегистрируйся и забери первый месяц за 50 ₽
 
-Sign up at [imba.live/auth/register](https://www.imba.live/auth/register) — email only. After registering, activate the Start plan in your dashboard — the first month is $0.56.
+Создай аккаунт на <a href="https://www.imba.live/auth/register">imba.live</a> — нужен только email. Затем в кабинете нажми «Забрать месяц за 50 ₽» — активируется тариф Старт: VPN на месяц без ограничений по трафику. Дальше от 149 ₽ в месяц при подписке на год.
 
-## Step 2. Copy your subscription link
+## Шаг 2. Скопируй ссылку подписки
 
-In the IMBA dashboard, open the VPN section, find the "Happ — subscription link" block, and click Copy. This link is your access key: the app uses it to pull the full server list.
+В кабинете IMBA открой раздел VPN → блок «Happ — ссылка подписки» → кнопка «Копировать». Эта ссылка — твой доступ: по ней приложение получит список всех серверов.
 
-## Step 3. Install Happ
+## Шаг 3. Установи Happ
 
 ### Windows
 
-Download the Setup x64 (.exe) from the link in your dashboard (a mirror is available if the main link is blocked). Run the installer — standard Next, Next, Finish.
+Скачай Setup x64 (.exe) по ссылке из кабинета (есть зеркало, если основная ссылка недоступна). Запусти установщик — дальше стандартно: далее → далее → готово.
 
 ### macOS
 
-Option 1: download the .dmg (Universal — works on both Intel and Apple Silicon), drag Happ to Applications.
-Option 2: install from the Mac App Store if you have access.
+Вариант 1: скачай .dmg (Universal — подходит и для Intel, и для Apple Silicon), перетащи Happ в «Программы».
+Вариант 2: установи из Mac App Store, если у тебя есть доступ.
 
-## Step 4. Add your subscription
+## Шаг 4. Добавь подписку
 
-Open Happ, tap "+", then "Add subscription", then paste the link you copied. The app will pull in the IMBA server list.
+Открой Happ → нажми «+» → «Добавить подписку» → вставь скопированную ссылку. Приложение подтянет список серверов IMBA.
 
-## Step 5. Disable Mux and connect
+## Шаг 5. Отключи Mux и подключись
 
-Go to server settings, find Mux, and turn it off. This step is required — the connection won't establish with Mux enabled.
+Зайди в настройки сервера → найди параметр **Mux** → выключи. Это обязательно: с включённым Mux соединение не установится.
 
-Now pick a server (start with the lowest ping) and hit Connect. Done: check by opening YouTube — video should load in high quality without buffering.
+Теперь выбери сервер (для начала — ближайший, с минимальным пингом) и нажми «Подключить». Готово: проверь работу, открыв YouTube — видео должно грузиться в высоком качестве без буферизации.
 
-## Troubleshooting
+## Если не работает
 
-- **Can't connect** — double-check that Mux is disabled (the most common cause)
-- **Slow speeds** — try a different server; ping for each is visible in the dashboard
-- **ISP is throttling the connection** — switch to another server from the list; VLESS Reality works on all major ISPs
-- Still stuck? IMBA support responds in the dashboard
+- **Соединение не устанавливается** — проверь, выключен ли Mux (самая частая причина)
+- **Низкая скорость** — попробуй другой сервер: пинг каждого виден в кабинете
+- **Провайдер домашнего интернета режет соединение** — переключись на другой сервер из списка; VLESS Reality работает на всех крупных провайдерах
+- Не помогло — поддержка IMBA отвечает в кабинете
 
-## FAQ
+## Частые вопросы
 
-### Which VPN protocol works on desktop in 2026?
+### Какой VPN работает на компьютере в России в 2026?
 
-Only protocols with traffic obfuscation are reliable — VLESS with XTLS Reality. Classic OpenVPN and WireGuard are identified by DPI and blocked in censored networks. [Full protocol comparison](/blog/vpn-russia-2026).
+Стабильно работают только протоколы с маскировкой трафика — VLESS с XTLS Reality. Классические OpenVPN и WireGuard определяются DPI-системами и работают с перебоями. <a href="/blog/vpn-russia-2026">Подробный разбор протоколов</a>.
 
-### Can I use one subscription on desktop and mobile?
+### Работает ли VPN на Windows 7 или старых macOS?
 
-Yes. One subscription link works across multiple devices: add it to Happ on [Android](/blog/vpn-android) and [iPhone](/blog/vpn-iphone) and on your [Smart TV](/blog/vpn-smart-tv).
+Happ поддерживает Windows 10/11 и актуальные версии macOS. Для старых систем используй Linux-сборку или обратись в поддержку.
 
-### Is it free?
+### Можно ли использовать одну подписку на компьютере и телефоне?
 
-The first month is $0.56. After that, VPN is from $1.67/mo on a 1-year plan ($2.99/mo month to month). The Pro plan at $9.99/mo adds eSIM and a virtual card.
+Да. Одна ссылка подписки работает на нескольких устройствах: добавь её в Happ на <a href="/blog/happ-setup">Android и iPhone</a> и <a href="/blog/vpn-smart-tv">телевизоре</a>.
+
+### Сколько это стоит?
+
+Первый месяц — 50 ₽ вместо 249 ₽, без ограничений по трафику. Дальше — от 149 ₽ в месяц при подписке на год.
     `.trim(),
   },
   {
     slug: 'vpn-russia-2026',
-    title: 'Best VPN Protocols in 2026: Which One Actually Works?',
-    excerpt: 'A complete breakdown of VPN protocols — from OpenVPN to VLESS Reality — and why some get blocked within seconds while others are invisible to DPI.',
+    title: 'VPN в России 2026: какой протокол реально работает',
+    excerpt: 'Разбираем все VPN-протоколы — от OpenVPN до VLESS Reality — и объясняем, почему одни блокируются за секунды, а другие невидимы для ТСПУ.',
     category: 'VPN',
     categoryColor: 'var(--violet)',
-    date: 'June 3, 2026',
-    readTime: '7 min',
+    date: '3 июня 2026',
+    readTime: '7 мин',
     ogImage: 'https://www.imba.live/blog/og-vpn-russia-2026.png',
     content: `
-## Why your VPN stopped working
+## Почему обычный VPN перестал работать
 
-Governments and ISPs in China, UAE, Turkey, Iran, and many other countries have deployed deep packet inspection (DPI) systems at the network level. These systems identify most VPN protocols by their traffic signatures and block them in real time.
+Роскомнадзор установил систему глубокой инспекции пакетов (DPI) — ТСПУ — на всех крупных операторах. Она умеет распознавать большинство VPN-протоколов по сигнатурам трафика и блокировать их в реальном времени.
 
-**Blocked or unstable:**
-- **PPTP** — outdated, blocked everywhere
-- **OpenVPN** — easily identified by its distinctive handshake pattern
-- **WireGuard** — works in less restricted regions, unstable in heavily censored networks
+**Что заблокировано или нестабильно:**
+- **PPTP** — устарел, блокируется везде
+- **OpenVPN** — легко определяется по характерному хэндшейку
+- **WireGuard** — работает в регионах, нестабилен в Москве и СПб
 
-**What still works:**
-- **Shadowsocks** — masks traffic as HTTPS, works in most cases
-- **V2Ray/VLESS** — advanced obfuscation, very reliable
-- **VLESS + XTLS Reality** — the gold standard for 2026
+**Что работает:**
+- **Shadowsocks** — маскирует трафик под HTTPS, помогает в большинстве случаев
+- **V2Ray/VLESS** — продвинутая маскировка, очень надёжен
+- **VLESS + XTLS Reality** — золотой стандарт 2026 года
 
-## VLESS Reality — why it works
+## VLESS Reality — почему это работает
 
-Reality is a protocol that makes VPN traffic indistinguishable from a regular HTTPS connection to a real website (like apple.com or microsoft.com). DPI sees what looks like "normal" TLS and doesn't block it.
+Reality — это протокол, который делает VPN-трафик неотличимым от обычного HTTPS-соединения с реальным сайтом (например, с apple.com или microsoft.com). ТСПУ видит «обычный» TLS и не блокирует его.
 
-Here's how it works technically:
-1. Your client connects to the IMBA VPN server
-2. Traffic appears to be accessing a legitimate domain
-3. DPI finds no VPN signatures — request passes through
+Технически это работает так:
+1. Клиент подключается к серверу IMBA VPN
+2. Трафик выглядит как обращение к легитимному домену
+3. DPI не находит VPN-сигнатур — пропускает
 
-## Countries with aggressive DPI
+## Операторы: у кого DPI агрессивнее
 
-| Country / Region | DPI Level | Recommendation |
-|---|---|---|
-| China (Great Firewall) | Very aggressive | VLESS Reality required |
-| UAE | Aggressive | VLESS Reality required |
-| Turkey | Moderate to aggressive | Obfuscation needed |
-| Iran | Very aggressive | VLESS Reality required |
-| Russia | Moderate to aggressive | VLESS Reality recommended |
+| Оператор | DPI | Рекомендация |
+|----------|-----|--------------|
+| МТС | Агрессивный | Нужна обфускация |
+| Мегафон | Агрессивный | Нужна обфускация |
+| Билайн | Умеренный | WireGuard иногда работает |
+| Tele2 | Мягкий | WireGuard стабилен |
 
-## Protocol comparison table
+## Москва vs регионы
 
-| Protocol | DPI visibility | Speed | Works in censored networks |
-|---|---|---|---|
-| VLESS + XTLS Reality | No | High | Yes, reliably |
-| Shadowsocks | Partial | High | Sometimes |
-| WireGuard | Yes | High | Blocked in most restricted networks |
-| OpenVPN | Yes | Medium | Blocked |
-| PPTP | Yes | Low | Blocked |
+В **Москве и Санкт-Петербурге** ТСПУ установлены на всех узлах, DPI работает полноценно. Без обфускации — нестабильно.
 
-## Conclusion
+В **регионах** DPI значительно слабее или отсутствует. WireGuard работает стабильно у большинства операторов.
 
-If you're in a country with internet censorship and want a reliable VPN, you need a protocol with proper obfuscation. IMBA VPN uses VLESS Reality, which is currently the most censorship-resistant protocol available.
+## Вывод
 
-[Try IMBA for $0.56 the first month](/auth/register)
+Если вы в Москве или СПб и хотите стабильный VPN — нужен протокол с обфускацией. IMBA VPN использует VLESS Reality, который на сегодняшний день практически непробиваем для российских блокировок.
     `.trim(),
   },
   {
     slug: 'esim-russia-abroad',
-    title: 'eSIM for International Travel: Everything You Need to Know',
-    excerpt: 'How to get local mobile data in any country without hunting for a physical SIM card — and why it costs 5-10x less than roaming.',
+    title: 'eSIM для россиян: интернет за рубежом без роуминга',
+    excerpt: 'Как подключить локальный интернет в любой стране без физической SIM-карты и почему это дешевле роуминга в 5–20 раз.',
     category: 'eSIM',
     categoryColor: 'var(--blue)',
-    date: 'May 28, 2026',
-    readTime: '5 min',
+    date: '28 мая 2026',
+    readTime: '5 мин',
     ogImage: 'https://www.imba.live/blog/og-esim-russia-abroad.png',
     content: `
-## What is an eSIM and why does it matter for travel?
+## Что такое eSIM и зачем она нужна
 
-An eSIM (embedded SIM) is a digital SIM card built into your phone. Instead of swapping physical SIM cards, you download a data plan as a QR code and activate it in minutes. Your original SIM stays active alongside it — you keep your home number for calls and texts while using cheap local data for everything else.
+eSIM — это встроенная SIM-карта в вашем телефоне. Вместо того чтобы покупать физическую карточку в аэропорту, вы сканируете QR-код и через минуту у вас есть местный номер с интернетом.
 
-## eSIM vs. roaming: the cost difference
+**Поддерживаемые устройства:** iPhone XS и новее, большинство Android-флагманов с 2020 года, все Samsung Galaxy S21+.
 
-Traditional roaming through your carrier can cost anywhere from $5 to $25 per day depending on the country. IMBA eSIM plans typically cost $3-8 for a week of data in most destinations. The math is straightforward.
+## eSIM vs роуминг: сравнение
 
-| Option | Cost (1 week, Europe) | Setup time |
+| | Роуминг (МТС/Билайн) | eSIM IMBA |
 |---|---|---|
-| Carrier roaming | $35-80 | None (automatic) |
-| Local SIM card | $10-20 | 30-60 min at the airport |
-| IMBA eSIM | $5-12 | 5 min before you leave |
+| Интернет в Европе | 500₽/день | от 150₽/день |
+| Интернет в США | 800₽/день | от 200₽/день |
+| Интернет в Азии | 600₽/день | от 100₽/день |
+| Активация | Автоматически | 2 минуты |
 
-## Which phones support eSIM?
+## Схема с двумя SIM
 
-Most modern smartphones support eSIM:
-- **iPhone**: XS and later (iPhone 14+ has dual eSIM, no physical SIM required)
-- **Samsung**: Galaxy S20 and later
-- **Google Pixel**: Pixel 3a and later
-- **Other Android**: check Settings for "SIM card & mobile network" — if you see "Add eSIM", you're good
+Лучшая стратегия для путешествий:
+1. **Физическая SIM** (российский номер) — для звонков и SMS от банков
+2. **eSIM IMBA** — для интернета как у местного жителя
 
-## How to set up an IMBA eSIM
+Это работает одновременно на одном телефоне. Звонки идут через российский номер, данные — через дешёвый местный тариф.
 
-1. **Buy a plan** in your IMBA dashboard under the eSIM section — pick your destination and data amount
-2. **Receive a QR code** instantly via email and in the dashboard
-3. **Scan the QR code** on your phone: Settings, then Mobile Network, then Add eSIM
-4. **Activate when you land** — the eSIM connects to a local carrier automatically
+## Правовой статус в России
 
-No airport queues. No hunting for a SIM shop. No compatibility issues.
+Использование иностранных eSIM в России **не запрещено**. Это просто другой способ подключиться к сети. Никаких ограничений для физических лиц нет.
 
-## Tips for using an eSIM abroad
+## Где работает eSIM IMBA
 
-- **Download the eSIM before you leave** — you need an internet connection to install it
-- **Keep data roaming on** for the eSIM profile (and off for your home SIM to avoid roaming charges)
-- **Check coverage**: IMBA eSIM covers 190+ countries through local carrier partnerships
+190+ стран, включая:
+- 🇪🇺 Все страны ЕС
+- 🇺🇸 США и Канада
+- 🇹🇷 Турция
+- 🇦🇪 ОАЭ и Ближний Восток
+- 🇹🇭 🇧🇦 🇮🇩 Юго-Восточная Азия
+- 🇬🇪 🇦🇲 🇦🇿 Кавказ
 
-## Frequently asked questions
-
-### Can I make calls with an eSIM?
-
-IMBA eSIM is a data-only plan. Keep your home SIM active for calls and use VoIP apps (WhatsApp, FaceTime, Telegram) over the eSIM data connection.
-
-### What if I run out of data?
-
-Top up directly in the IMBA dashboard — new data activates within minutes.
-
-### Does eSIM work on a cruise ship or in remote areas?
-
-Coverage depends on local carrier infrastructure. In most populated areas and popular tourist destinations, you'll have reliable 4G/LTE connectivity.
-
-[Get your eSIM](/esim)
+В отдалённых районах и маленьких городах покрытие зависит от местных партнёрских операторов — в крупных городах всегда работает.
     `.trim(),
   },
   {
     slug: 'pay-abroad-from-russia',
-    title: 'How to Pay for Netflix, Spotify & Amazon from Any Country',
-    excerpt: 'A virtual card in USD, EUR, or AED lets you subscribe to any global service — even if your local card gets declined.',
-    category: 'Card',
+    title: 'Как платить на Amazon, Netflix и Spotify из России',
+    excerpt: 'После отключения Visa и Mastercard большинство зарубежных сервисов недоступны с российских карт. Виртуальная карта IMBA решает эту проблему.',
+    category: 'Карта',
     categoryColor: 'var(--green)',
-    date: 'May 20, 2026',
-    readTime: '5 min',
-    ogImage: 'https://www.imba.live/blog/og-pay-abroad.png',
+    date: '20 мая 2026',
+    readTime: '4 мин',
+    ogImage: 'https://www.imba.live/blog/og-pay-abroad-from-russia.jpg',
     content: `
-## The problem: your card gets declined
+## Проблема: российские карты не работают за рубежом
 
-International payment systems are complicated. Cards issued in certain countries get blocked by US or European services. Cards linked to sanctioned banks don't process on global platforms. Or you simply don't have a card in the right currency.
+После 2022 года Visa и Mastercard прекратили работу в России. Карты МИР принимают только в нескольких странах. Платить на Amazon, Netflix, Spotify, Apple, Adobe и других зарубежных сервисах с российской карты — невозможно.
 
-The result: Netflix says "payment failed", Spotify can't verify your method, Amazon won't complete checkout.
+## Решение: виртуальная карта IMBA
 
-## The solution: a virtual card in the right currency
+IMBA выпускает виртуальные карты Visa/Mastercard, привязанные к иностранному юридическому лицу (IMBA SRL, Коста-Рика). Такая карта работает везде, где принимают международные карты.
 
-A virtual Visa or Mastercard in USD, EUR, or AED works globally — because it's issued by IMBA SRL in Costa Rica, outside any restricted banking system.
+**Где работает карта IMBA:**
+- 🛒 Amazon, eBay, AliExpress
+- 🎬 Netflix, Disney+, HBO Max
+- 🎵 Spotify, Apple Music, YouTube Premium
+- 🍎 App Store, Google Play
+- ☁️ AWS, Google Cloud, DigitalOcean
+- ✈️ Booking.com, Airbnb, авиабилеты
 
-**What it looks like:**
-- A standard 16-digit card number plus expiry and CVV
-- Issued in under a minute, no physical card required
-- Funded via USDT, BTC, or bank transfer
-- Works anywhere Visa/Mastercard is accepted online
+## Как пополнить карту
 
-## Services you can pay for
+Карту можно пополнить несколькими способами:
+- Перевод с другой карты IMBA
+- Через партнёрские обменники криптовалют
+- Наличными через партнёрские офисы
 
-**Streaming:** Netflix, Hulu, Disney+, HBO Max, Apple TV+, Spotify, Apple Music, YouTube Premium
+## Лимиты и безопасность
 
-**AI tools:** ChatGPT Plus, Claude Pro, Midjourney, Adobe Firefly
+- Выпуск карты — бесплатно на тарифе Про и выше
+- Можно выпустить несколько карт для разных сервисов
+- Каждую карту можно заморозить одной кнопкой
+- Уведомления о каждой транзакции
 
-**Software and cloud:** Adobe Creative Cloud, Microsoft 365, Notion, Figma, AWS, Google Cloud
+## Правовой статус
 
-**Shopping and travel:** Amazon, eBay, Booking.com, Airbnb, Expedia
+Использование иностранных карт физическими лицами в России **не запрещено**. Вы вправе иметь счета и карты в иностранных банках — при условии уведомления налоговой о зарубежных счетах (если требуется по вашей ситуации).
 
-**Gaming:** Steam, PlayStation Store, Xbox Game Pass, Epic Games
-
-## How to issue your IMBA virtual card
-
-1. Log in to your IMBA dashboard
-2. Go to the **Card** section
-3. Choose your currency (USD, EUR, or AED)
-4. Fund the card via USDT, BTC, or bank transfer
-5. Card number appears instantly — copy it to any payment form
-
-## Tips
-
-- **Use USD for US services** (Netflix US, Amazon) and EUR for European ones (Spotify DE, Adobe EU)
-- **3D Secure is supported** — some services send a verification code; you'll receive it in the dashboard
-- **Multiple cards** — on the COMBO plan you get 3 cards, useful for keeping services separate
-
-[Issue your virtual card](/virtual-card)
+Карта IMBA — это инструмент для легальных платежей за зарубежные сервисы.
     `.trim(),
   },
   {
     slug: 'vless-reality-explained',
-    title: 'VLESS Reality Explained: The Most Censorship-Resistant VPN Protocol',
-    excerpt: 'A technical deep-dive into VLESS with XTLS Reality — why it\'s invisible to DPI systems that block conventional VPNs.',
+    title: 'VLESS Reality: почему это лучший VPN-протокол для России',
+    excerpt: 'Технический разбор протокола VLESS с XTLS Reality — как он работает, почему его не может заблокировать ТСПУ и чем отличается от Shadowsocks.',
     category: 'VPN',
     categoryColor: 'var(--violet)',
-    date: 'May 15, 2026',
-    readTime: '8 min',
-    ogImage: 'https://www.imba.live/blog/og-vless-reality.png',
+    date: '15 мая 2026',
+    readTime: '8 мин',
+    ogImage: 'https://www.imba.live/blog/og-vless-reality-explained.jpg',
     content: `
-## The arms race between VPNs and censorship
+## Краткая история блокировок
 
-Every time a VPN protocol becomes popular, censors study its traffic patterns and add it to their blocklist. OpenVPN was blocked in China within months of widespread adoption. WireGuard, despite its elegance, has a recognizable handshake that DPI systems catch immediately in heavily restricted networks.
+**2022–2023:** Роскомнадзор блокировал по IP и спискам доменов. Обычный OpenVPN работал.
 
-The industry response has been a series of obfuscation layers — making VPN traffic look like something else. Shadowsocks made it look like HTTPS. V2Ray added more sophistication. VLESS Reality takes a different approach entirely.
+**2023–2024:** Внедрение ТСПУ с DPI. OpenVPN и большинство протоколов начали блокироваться по сигнатурам.
 
-## What makes Reality different
+**2025–2026:** DPI научился блокировать даже WireGuard в крупных городах. Нужна полноценная маскировка.
 
-Reality doesn't just imitate HTTPS — it actually uses real HTTPS infrastructure as its cover. Here's how:
+## Как работает ТСПУ
 
-**Standard TLS-based VPN:**
-1. Client connects to server: "I'm starting a VPN session"
-2. Server responds with its own VPN certificate
-3. DPI inspection sees a VPN certificate and blocks it
+Технические средства противодействия угрозам (ТСПУ) — это оборудование, установленное на стыке сети оператора и магистральных каналов. Оно анализирует каждый пакет и может:
 
-**VLESS Reality:**
-1. Client connects to server: "I'm connecting to apple.com"
-2. Server presents apple.com's actual TLS certificate via domain fronting
-3. DPI inspection sees a legitimate HTTPS connection to Apple
-4. Traffic passes through — the actual payload is encrypted separately
+- Определить протокол по сигнатуре хэндшейка
+- Заблокировать или замедлить конкретный тип трафика
+- Работать в реальном времени без участия оператора
 
-This is the core insight: Reality leverages SNI (Server Name Indication) to present a legitimate domain's certificate to inspection systems, while the actual VPN tunnel runs underneath.
+## Почему VLESS Reality неуязвим
 
-## The XTLS component
+Reality — это расширение протокола XTLS, разработанное специально для обхода DPI.
 
-XTLS (Xtreme TLS) is the transport layer that makes this efficient. Standard VPN protocols encrypt traffic twice — once with TLS (for the transport) and once with the VPN's own encryption. XTLS recognizes when traffic is already encrypted (like HTTPS websites you visit) and passes it through without double-encrypting, cutting overhead dramatically.
+**Принцип работы:**
+1. Клиент устанавливает TLS-соединение с настоящим легитимным сайтом (например, microsoft.com)
+2. VPN-сервер «перехватывает» это соединение на уровне SNI
+3. Для DPI трафик выглядит как обычное HTTPS к microsoft.com
+4. Никаких VPN-сигнатур — система пропускает
 
-Result: speeds close to your raw connection speed, especially for HTTPS traffic (which is most of what people actually use).
+Ключевое отличие от Shadowsocks: Shadowsocks просто шифрует трафик и делает его похожим на случайные данные. Современный DPI умеет определять «слишком случайный» трафик. Reality же мимикрирует под конкретный легитимный протокол.
 
-## Why DPI can't block it without collateral damage
+## Сравнение протоколов
 
-The fundamental problem for censors: to block VLESS Reality, they'd have to block legitimate traffic to the domains being used as covers (Apple, Microsoft, Amazon). That would take down services their own government and population depends on.
+| Протокол | Скорость | Обфускация | Работает в РФ 2026 |
+|----------|----------|------------|---------------------|
+| OpenVPN | ⭐⭐ | ❌ | Нестабильно |
+| WireGuard | ⭐⭐⭐⭐⭐ | ❌ | Только регионы |
+| Shadowsocks | ⭐⭐⭐ | ⭐⭐ | В основном да |
+| V2Ray VMess | ⭐⭐⭐ | ⭐⭐⭐ | Да |
+| VLESS Reality | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | Да, везде |
 
-This is why VLESS Reality has remained stable in China, UAE, and other censored networks even as they've aggressively blocked other protocols.
+## IMBA VPN использует Reality
 
-## Protocol comparison
-
-| Protocol | Obfuscation method | DPI-resistant | Speed overhead |
-|---|---|---|---|
-| PPTP | None | No | None |
-| OpenVPN | None | No | Medium |
-| WireGuard | None | No (blocked in restricted networks) | Very low |
-| Shadowsocks | AEAD cipher disguise | Partial | Very low |
-| VLESS + Reality | Real TLS/domain fronting | Yes | Minimal |
-
-## Using VLESS Reality with IMBA
-
-IMBA runs VLESS Reality as its primary protocol on all servers. When you install Happ and add your subscription link, Reality is configured automatically. The only manual step: **disable Mux** in server settings (Mux interferes with Reality's TLS handling).
-
-[Set up IMBA VPN](/auth/register)
+Мы выбрали VLESS + XTLS Reality как основной протокол, потому что на сегодняшний день это единственное решение, которое стабильно работает на всех операторах во всех городах России — включая Москву и Санкт-Петербург с самым агрессивным DPI.
     `.trim(),
   },
   {
     slug: 'esim-turkey-2026',
-    title: 'eSIM in Turkey 2026: Best Plans and How to Stay Connected',
-    excerpt: 'Traveling to Turkey? Here\'s how to get affordable mobile data without paying roaming fees — and what to know about internet access there.',
+    title: 'eSIM в Турцию 2026: лучшие тарифы и как подключиться',
+    excerpt: 'Турция — самое популярное направление для россиян. Разбираем, сколько стоит интернет через eSIM IMBA vs роуминг, и как активировать за 2 минуты.',
     category: 'eSIM',
     categoryColor: 'var(--blue)',
-    date: 'June 25, 2026',
-    readTime: '5 min',
-    ogImage: 'https://www.imba.live/blog/og-esim-turkey.png',
+    date: '25 июня 2026',
+    readTime: '4 мин',
+    ogImage: 'https://www.imba.live/blog/og-esim-turkey-2026.jpg',
     content: `
-## Turkey: great destination, complicated internet
+## Почему eSIM выгоднее роуминга в Турции
 
-Turkey is one of the most visited countries in the world — Istanbul alone attracts over 15 million tourists a year. The mobile network is solid (Turkcell, Vodafone TR, and Turk Telekom provide strong 4G/5G coverage), but there's one catch: Turkey has one of the highest rates of website blocking in Europe. Social media platforms have been periodically blocked or throttled.
+Турция — страна с хорошим LTE-покрытием и относительно дешёвыми местными тарифами. Роуминг российских операторов там стоит от 400–600 ₽ в день, при этом скорость часто ограничена.
 
-For most travelers, a combination of a local eSIM for data plus a VPN for unrestricted access is the practical solution.
+**Сравнение:**
 
-## eSIM coverage in Turkey
-
-IMBA eSIM connects to local Turkish carriers through roaming agreements, giving you 4G/LTE access across the country. Cities and tourist areas have excellent coverage. Remote eastern regions have more limited connectivity.
-
-## Cost comparison
-
-| Option | 1 week of data | Data included |
+| | Роуминг МТС | eSIM IMBA |
 |---|---|---|
-| Home carrier roaming | $25-70 | Usually 1-5 GB |
-| Local SIM (airport) | $8-15 | 5-15 GB |
-| IMBA eSIM | $6-12 | 3-10 GB |
+| 5 ГБ | ~3 000 ₽ | ~250–350 ₽ |
+| Скорость | Ограничена | 4G/LTE без ограничений |
+| Активация | Автоматически | QR, 2 минуты |
 
-The local SIM requires standing in a queue at the airport or hunting for a shop in the city. IMBA eSIM activates before you board.
+## Какие тарифы есть для Турции
 
-## Setting up for Turkey: the checklist
+Тарифы IMBA на Турцию:
+- **3 ГБ** — от $2.5, срок 7 дней
+- **10 ГБ** — от $7, срок 30 дней
+- **20 ГБ** — от $12, срок 30 дней
 
-**Before you leave:**
-- Buy your IMBA eSIM Turkey plan
-- Install the eSIM on your phone (Settings, then Mobile Network, then Add eSIM, then scan QR)
-- Make sure IMBA VPN is set up on your devices
+Все тарифы работают на основе партнёрских операторов — Turkcell, Vodafone TR. 4G/LTE покрытие по всей стране.
 
-**On arrival:**
-- Enable the eSIM profile and set it as your data line
-- Keep your home SIM active (data roaming OFF) for calls
-- Connect to IMBA VPN for unrestricted browsing
+## Как активировать eSIM IMBA в Турции
 
-## Which phones work with eSIM in Turkey?
+1. **До поездки** — купи тариф в личном кабинете IMBA
+2. **QR-код** появится сразу после оплаты
+3. **Активация**: Настройки → Сотовая связь → Добавить тариф → Сканировать QR
+4. В Турции eSIM автоматически подключится к местной сети
 
-Turkey's carriers support eSIM on most modern iPhones and Android flagships. If your phone was carrier-locked in a country that restricts eSIM, you may need to unlock it first.
+Активировать можно за несколько дней до вылета — eSIM будет ждать подключения.
 
-[Buy Turkey eSIM](/esim)
+## Останется ли российский номер
+
+Да. eSIM — это второй профиль. Российская SIM остаётся активной:
+- Звонки и SMS — через российский номер
+- Интернет — через eSIM IMBA (дешёвый местный тариф)
+
+Если хочешь принимать звонки от турецких номеров — можно дополнительно купить локальный eSIM с номером.
+
+## Совет для Стамбула и курортов
+
+В Стамбуле и на курортах (Анталья, Бодрум, Алания) 4G работает отлично. В горных районах (Каппадокия, Восточная Турция) иногда встречаются зоны с 3G или без покрытия — как и у местных операторов.
     `.trim(),
   },
   {
     slug: 'esim-iphone-setup',
-    title: 'How to Set Up an eSIM on iPhone: Complete Step-by-Step Guide',
-    excerpt: 'Everything you need to know to install and activate an eSIM on your iPhone — from iPhone XS to iPhone 16.',
+    title: 'Как установить eSIM на iPhone: пошаговая инструкция',
+    excerpt: 'Подробный гайд по активации eSIM IMBA на всех моделях iPhone — от XS до iPhone 16. С картинками и ответами на частые вопросы.',
     category: 'eSIM',
     categoryColor: 'var(--blue)',
-    date: 'June 10, 2026',
-    readTime: '4 min',
-    ogImage: 'https://www.imba.live/blog/og-esim-iphone.png',
+    date: '10 июня 2026',
+    readTime: '3 мин',
+    ogImage: 'https://www.imba.live/blog/og-esim-iphone-setup.jpg',
     content: `
-## Which iPhones support eSIM?
+## Какие iPhone поддерживают eSIM
 
-All iPhones from **iPhone XS (2018)** onwards support eSIM. From **iPhone 14** (US models), the phone has no physical SIM slot at all — everything is eSIM-only.
+- **iPhone XS / XS Max / XR** и новее — поддерживают eSIM + физическую SIM одновременно
+- **iPhone 14 и новее** (US-версия) — только eSIM, без слота для физической SIM
+- **iPhone 14 и новее** (международная версия) — eSIM + физическая SIM
 
-Supported models:
-- iPhone XS, XS Max, XR and later
-- iPhone SE (2nd and 3rd generation)
-- iPhone 11, 12, 13, 14, 15, 16 series
+Проверить поддержку: Настройки → Основные → Об этом устройстве → Доступные SIM.
 
-On iPhone 13 and earlier, you can have one physical SIM and one eSIM active simultaneously. From iPhone 14, you can have multiple eSIM profiles.
+## Шаг 1. Купи eSIM в IMBA
 
-## Before you start
+1. Зайди в [личный кабинет](/dashboard)
+2. Выбери раздел **eSIM**
+3. Выбери страну и тариф
+4. Оплати — QR-код появится сразу
 
-- Make sure your iPhone is unlocked (not carrier-locked). Go to Settings, then General, then About, and check "Carrier Lock"
-- Have your IMBA eSIM QR code ready (find it in your dashboard after purchase)
-- You'll need a Wi-Fi or cellular connection to download the eSIM profile
+## Шаг 2. Добавь eSIM на iPhone
 
-## Method 1: Scan the QR code
+**Способ 1 — через QR-код:**
+1. Настройки → Сотовая связь → Добавить тариф
+2. Наведи камеру на QR-код из личного кабинета
+3. Следуй инструкциям на экране
 
-1. Go to **Settings, then Mobile Service** (or "Cellular" in some regions)
-2. Tap **Add eSIM** (or "Add Cellular Plan")
-3. Tap **Use QR Code**
-4. Scan the QR code from your IMBA dashboard
-5. Tap **Continue** when asked to activate the plan
-6. Choose a label for the plan (e.g., "IMBA Travel")
-7. Select which line to use for data: choose the eSIM for data when abroad
+**Способ 2 — вручную (если нет камеры):**
+1. Настройки → Сотовая связь → Добавить тариф → Ввести данные вручную
+2. Введи SM-DP+ адрес и код активации из личного кабинета
 
-## Method 2: Enter details manually
+## Шаг 3. Настрой, что куда идёт
 
-If you can't scan the QR code, tap **Enter Details Manually** and type in the activation code (SM-DP+ address and activation code), available in your IMBA dashboard alongside the QR.
+После добавления iPhone спросит, как использовать два профиля:
 
-## Setting up dual SIM
+- **Основная SIM** — оставь российский номер для звонков и SMS
+- **eSIM IMBA** — выбери как «Данные» (интернет)
+- В разделе «Сотовые данные» выбери eSIM IMBA
 
-After installing your eSIM:
-1. Go to Settings, then Mobile Service
-2. Tap the eSIM profile (e.g., "IMBA Travel")
-3. Turn **Data Roaming** ON for the eSIM
-4. Go back and set **Mobile Data** to use the eSIM
-5. Keep your home SIM as the default for calls and texts
+## Частые вопросы
 
-This way you receive calls on your regular number while using the IMBA eSIM for cheap local data.
+**Можно ли перенести eSIM на другой iPhone?**
+Нет. eSIM привязывается к конкретному устройству при активации. Если меняешь телефон — купи новый тариф.
 
-## Troubleshooting
+**Сколько eSIM можно хранить на iPhone?**
+До 8 профилей одновременно. Активен только один, остальные хранятся и можно переключаться.
 
-**"eSIM not supported"** — Your phone might be carrier-locked. Contact your carrier to unlock it.
-
-**"Unable to complete cellular plan change"** — Restart your iPhone and try again. If the problem persists, try adding the eSIM via QR code instead of manual entry.
-
-**No connection after activation** — Toggle Airplane Mode on and off. Make sure Data Roaming is enabled for the eSIM profile.
-
-**QR code already used** — Each QR code can only be scanned once. Contact IMBA support to get a new one.
-
-[Buy IMBA eSIM](/esim)
+**eSIM пропала после сброса телефона?**
+Нужно добавить заново. QR-код из личного кабинета IMBA работает один раз — обратись в поддержку за новым.
     `.trim(),
   },
   {
     slug: 'pay-chatgpt-from-russia',
-    title: 'How to Pay for ChatGPT Plus from Anywhere in 2026',
-    excerpt: 'Your card declined on OpenAI? A virtual card in USD solves the problem instantly — here\'s how to set it up.',
-    category: 'Card',
+    title: 'Как оплатить ChatGPT Plus из России в 2026 году',
+    excerpt: 'OpenAI не принимает российские карты. Показываем рабочий способ подписаться на ChatGPT Plus через виртуальную карту IMBA — без VPN-ограничений.',
+    category: 'Карта',
     categoryColor: 'var(--green)',
-    date: 'July 1, 2026',
-    readTime: '4 min',
-    ogImage: 'https://www.imba.live/blog/og-chatgpt-plus.png',
+    date: '1 июля 2026',
+    readTime: '3 мин',
+    ogImage: 'https://www.imba.live/blog/og-pay-chatgpt-from-russia.jpg',
     content: `
-## Why ChatGPT Plus payments fail
+## Проблема: OpenAI блокирует российские карты
 
-OpenAI uses Stripe for payment processing. Stripe declines cards from certain countries and cards issued by banks under sanctions. Even if ChatGPT itself is accessible in your country, the payment step can block you.
+OpenAI заблокировал оплату с карт, выпущенных в России, ещё в 2022 году. Попытка оплатить ChatGPT Plus картой МИР, Т-банка или Сбера даст ошибку «Your card has been declined».
 
-The practical solution: a virtual card issued outside the restricted banking system.
+Кроме карты, OpenAI также проверяет IP-адрес при регистрации — для доступа нужен VPN.
 
-## What you need
+## Что нужно
 
-- An IMBA virtual card (issued in USD by IMBA SRL, Costa Rica)
-- A VPN connected to the US (for OpenAI's geo-checks)
-- An OpenAI account
+1. **VPN** — чтобы зарегистрироваться и пользоваться ChatGPT (аккаунты из РФ часто ограничены)
+2. **Иностранная карта** — для оплаты подписки $20/мес
 
-## Step 1: Issue your virtual card
+IMBA даёт оба инструмента в одной подписке.
 
-1. Log into your [IMBA dashboard](https://www.imba.live/dashboard)
-2. Go to the **Card** section
-3. Issue a card in **USD**
-4. Fund it via USDT, BTC, or bank transfer (minimum $25 recommended for the first month)
+## Пошаговая инструкция
 
-The card number is available instantly after funding.
+### 1. Включи VPN IMBA
 
-## Step 2: Connect your VPN to a US server
+Перед открытием chat.openai.com включи VPN. Рекомендуем сервер в США или Европе.
 
-OpenAI restricts ChatGPT Plus subscriptions to certain regions. Connect IMBA VPN to a US server (New York works well) before opening OpenAI's website.
+### 2. Выпусти виртуальную карту IMBA
 
-## Step 3: Subscribe to ChatGPT Plus
+1. Личный кабинет → **Карта** → Выпустить
+2. Выбери валюту **USD** (ChatGPT Plus списывает в долларах)
+3. Пополни карту на $22+ (с небольшим запасом на курс)
+4. Скопируй реквизиты: номер карты, срок, CVV, платёжный адрес
 
-1. Go to chat.openai.com while connected to a US VPN server
-2. Click **Upgrade to Plus**, then **Subscribe**
-3. Enter your IMBA virtual card details (card number, expiry, CVV)
-4. For billing address, use any valid US address or ZIP code such as 10001
-5. Complete payment
+### 3. Подпишись на ChatGPT Plus
 
-## If the payment fails
+1. Зайди на chat.openai.com (через VPN IMBA)
+2. Нажми **Upgrade to Plus**
+3. Введи реквизиты карты IMBA
+4. Укажи платёжный адрес — используй адрес из личного кабинета IMBA
 
-- Make sure your VPN is connected to a US server
-- Check that the card has enough balance (ChatGPT Plus is $20/month)
-- Try a different browser or incognito mode
-- Clear cookies before trying again
+Оплата проходит с первой попытки — карта зарегистрирована вне России.
 
-## Keeping the subscription active
+## Сколько стоит
 
-ChatGPT Plus renews monthly. Keep your IMBA card funded with at least $20 before each renewal date. You'll see the renewal date in your OpenAI account settings.
+- ChatGPT Plus: $20/мес
+- IMBA подписка (VPN + карта): от $9.99/мес
+- Пополнение карты: через USDT без комиссии
 
-The VPN is only needed for the initial subscription — once subscribed, OpenAI doesn't require a VPN for regular usage in most countries.
+## Альтернатива: ChatGPT API
 
-[Get your virtual card](/virtual-card)
+Если нужен API для разработки — тот же процесс. Пополни карту IMBA, добавь в billing на platform.openai.com.
+
+## Важно
+
+OpenAI периодически проверяет IP при использовании — держи VPN включённым. Если аккаунт создавался без VPN с российского IP, риск блокировки выше.
     `.trim(),
   },
   {
     slug: 'pay-netflix-from-russia',
-    title: 'How to Subscribe to Netflix from Any Country in 2026',
-    excerpt: 'Netflix blocks cards from certain countries and regions. A virtual card in USD or EUR solves this — with the right steps.',
-    category: 'Card',
+    title: 'Как оплатить Netflix из России: рабочий способ 2026',
+    excerpt: 'Netflix ушёл из России, но подписку можно оформить через виртуальную карту IMBA. Рассказываем какой регион выбрать и как платить.',
+    category: 'Карта',
     categoryColor: 'var(--green)',
-    date: 'June 15, 2026',
-    readTime: '4 min',
-    ogImage: 'https://www.imba.live/blog/og-netflix.png',
+    date: '15 июня 2026',
+    readTime: '4 мин',
+    ogImage: 'https://www.imba.live/blog/og-pay-netflix-from-russia.jpg',
     content: `
-## The Netflix payment problem
+## Почему Netflix недоступен из России
 
-Netflix operates in 190+ countries but its payment processing is not universal. Cards from certain countries or banks get declined at checkout, even if Netflix is technically available in your region. This is a common frustration for expats, travelers, and users in countries with restricted banking.
+Netflix приостановил работу в России в марте 2022 года. Российские карты не принимаются, а при подключении с российского IP часть контента ограничена.
 
-The fix is straightforward: use a virtual card in USD or EUR from a non-restricted issuer.
+Для полноценного доступа нужны два инструмента: иностранная карта и VPN.
 
-## What you need
+## Что понадобится
 
-- An IMBA virtual card in USD or EUR
-- A VPN to access the regional library you want (optional, but useful)
+- **VPN IMBA** — для смены геолокации и обхода региональных ограничений
+- **Виртуальная карта IMBA** (USD или EUR) — для оплаты подписки
 
-## Choosing your Netflix region
+## Пошаговая инструкция
 
-Netflix content varies significantly by country. The US library has the largest selection. UK, Canada, and Japan are also popular for their exclusive content.
+### 1. Включи VPN и выбери регион
 
-With IMBA VPN, you can connect to a server in any of these countries and access that region's library.
+Включи VPN IMBA, выбери сервер в Турции или Аргентине — там Netflix дешевле всего:
+- **Турция**: ~$3–4/мес (самый дешёвый, 4K включён)
+- **Аргентина**: ~$4–5/мес
+- **США**: ~$15–23/мес, но максимальная библиотека
 
-## Step 1: Get your IMBA virtual card
+### 2. Выпусти карту IMBA
 
-1. Open your IMBA dashboard, then go to **Card**
-2. Issue a card in **USD** (for Netflix US) or **EUR** (for European Netflix)
-3. Fund it — Netflix plans range from $7 to $23/month depending on your plan and region
+1. Личный кабинет → **Карта** → Выпустить
+2. Выбери **USD** для аргентинского/американского региона, **EUR** или **USD** для турецкого
+3. Пополни карту: для Турции достаточно $10 на первый месяц с запасом
 
-## Step 2: Connect to VPN (if needed)
+### 3. Создай или войди в Netflix
 
-If you want to access a specific Netflix region:
-- Connect IMBA VPN to the relevant server (US, UK, etc.)
-- Stay connected to the same region when signing up
+1. Открой netflix.com через VPN (сервер в выбранном регионе)
+2. Зарегистрируйся или войди — используй почту, не связанную с российскими сервисами
+3. На шаге оплаты введи реквизиты карты IMBA
 
-## Step 3: Subscribe
+### 4. Готово
 
-1. Go to netflix.com
-2. Choose your plan (Standard with ads is cheapest; Standard or Premium for HD/4K)
-3. Enter your IMBA card details
-4. For the billing address, use an address in the same country as your VPN server
+После оплаты можно смотреть с любого устройства. VPN нужен при просмотре — иначе Netflix определит российский IP и заблокирует воспроизведение.
 
-## Notes on Netflix and VPNs
+## Важно о платёжном адресе
 
-Netflix actively blocks known VPN IP ranges. IMBA uses residential and datacenter IPs that are not on Netflix's blocklists. If you get the "you seem to be using an unblocker or proxy" message, try a different server in the same country.
+При регистрации Netflix попросит адрес выставления счёта. Используй адрес из личного кабинета IMBA — он соответствует стране карты.
 
-Once subscribed, you can watch Netflix on any device — phone, tablet, laptop, TV — using your regular account.
+## Совместный доступ
 
-[Get your virtual card](/virtual-card)
+После изменений в политике Netflix совместный доступ (sharing) требует добавления пользователя через тот же регион. При турецком или аргентинском аккаунте лучше держать VPN включённым на всех устройствах.
     `.trim(),
   },
   {
     slug: 'vpn-smart-tv',
-    title: 'VPN on Android TV: Setup in 10 Minutes',
-    excerpt: 'How to install IMBA VPN on an Android TV box or smart TV with Android OS — step by step, with the Happ app.',
+    title: 'VPN на телевизоре (Android TV): настройка за 10 минут',
+    excerpt: 'Как установить VPN на телевизор или приставку Android TV: ставим Happ через APK, подключаем VLESS Reality — и YouTube снова работает на большом экране.',
     category: 'VPN',
     categoryColor: 'var(--violet)',
-    date: 'July 15, 2026',
-    readTime: '5 min',
+    date: '15 июля 2026',
+    readTime: '6 мин',
     ogImage: 'https://www.imba.live/blog/og-vpn-smart-tv.png',
     content: `
-## Why put a VPN on your TV?
+## На каких телевизорах это работает
 
-Two main reasons: access geo-blocked streaming content (Netflix US, BBC iPlayer, Disney+ libraries), and bypass censorship if you're in a country where streaming services or video platforms are restricted.
+- **Android TV / Google TV** — Sony, TCL, Hisense, Xiaomi, приставки (Chromecast с Google TV, NVIDIA Shield и другие) — да, по этой инструкции
+- **Samsung (Tizen) и LG (webOS)** — установить VPN-приложение напрямую нельзя; варианты: приставка на Android TV (от 3 000 руб.) или настройка VPN на роутере
+- Проверить систему: Настройки телевизора → Об устройстве → версия ОС
 
-Android TV makes this possible because it runs full Android apps — including Happ, IMBA's VPN client.
+## Шаг 1. Зарегистрируйся и забери первый месяц за 50 ₽
 
-## What you need
+С телефона или компьютера: создай аккаунт на <a href="https://www.imba.live/auth/register">imba.live</a> и забери в кабинете первый месяц тарифа Старт за 50 ₽: VPN без ограничений по трафику. Дальше от 149 ₽ в месяц при подписке на год.
 
-- An Android TV device (NVIDIA Shield, Xiaomi TV Box, Chromecast with Google TV, or a TV with built-in Android TV)
-- Your IMBA subscription link (find it in your dashboard under VPN)
-- A mouse or keyboard connected to the TV (helpful for typing the subscription URL)
+## Шаг 2. Установи Happ на телевизор
 
-## Step 1: Enable "Unknown sources"
+**Вариант А — через Downloader (проще всего):**
+1. Установи из магазина приложений телевизора программу **Downloader**
+2. Введи в ней короткую ссылку на APK Happ из кабинета IMBA
+3. Скачай и установи (разреши установку из неизвестных источников, когда система спросит)
 
-Since Happ is not available on the Google Play Store in all regions, you need to allow installations from outside the store:
+**Вариант Б — с флешки:**
+1. Скачай <a href="https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk">Happ APK Stable</a> на компьютере
+2. Скопируй на флешку → вставь в телевизор
+3. Открой файловым менеджером телевизора и установи
 
-1. Go to Settings, then Security & Privacy (or Device Preferences, then Security)
-2. Enable **Unknown sources** (or "Allow installation from unknown sources")
+## Шаг 3. Добавь подписку
 
-## Step 2: Install a file manager
+На телевизоре вводить длинную ссылку неудобно. Два способа:
 
-If you don't have one, install **File Commander** or **FX File Explorer** from the Play Store — you'll need it to open the downloaded APK.
+1. **QR-код**: открой ссылку подписки в кабинете на телефоне → покажи QR-код → отсканируй камерой в Happ на телевизоре
+2. **Вручную**: Happ → «+» → «Добавить подписку» → введи ссылку через экранную клавиатуру
 
-## Step 3: Download and install Happ
+## Шаг 4. Отключи Mux и подключись
 
-**Option A — via browser:**
-1. Open the browser on your TV
-2. Navigate to the APK download link (find it in your IMBA dashboard under "Download Happ for Android TV")
-3. Download and open the file
-4. Tap Install
+Настройки сервера → **Mux → выключить**. Это обязательно: с включённым Mux соединение не установится.
 
-**Option B — from a USB drive:**
-1. Download the Happ APK on your phone or computer
-2. Copy it to a USB drive
-3. Plug the USB into your TV, open the file manager, and install
+Выбери сервер → «Подключить» → разреши системный запрос Android TV на VPN-подключение. Проверь: YouTube на телевизоре должен открываться и грузить видео в 4K.
 
-## Step 4: Add your subscription
+## Один VPN на все устройства
 
-1. Open Happ on the TV
-2. Select **Subscription**, then **Add**
-3. Enter your IMBA subscription URL (use a keyboard if available, or paste via clipboard from your phone using apps like Send Files to TV)
+Ссылка подписки IMBA не привязана к устройству: тот же аккаунт работает на <a href="/blog/vpn-na-kompyutere">компьютере</a>, Android-смартфоне и iPhone. Настроил один раз — пользуешься везде.
 
-## Step 5: Configure and connect
+## Частые вопросы
 
-1. Select a server from the list
-2. Go to server settings, find **Mux**, and disable it
-3. Tap **Connect**
+### Почему YouTube не работает на телевизоре без VPN?
 
-Your TV traffic now routes through IMBA VPN. All streaming apps will see the IP of your chosen server.
+По той же причине, что и на других устройствах — замедление трафика на уровне операторов. VPN с протоколом VLESS Reality решает это: трафик выглядит как обычный HTTPS. <a href="/blog/vpn-russia-2026">Как это работает</a>.
 
-## Tips
+### Замедлится ли видео через VPN?
 
-- **Netflix**: connect to a US server for the US library, UK for BBC content
-- **Speed**: pick the server with the lowest ping for the smoothest streaming
-- **Reconnect on startup**: in Happ settings, enable auto-connect so VPN restarts automatically after a reboot
+При нормальном канале нет: серверы IMBA держат 4K-стриминг. Если видео буферизуется, смени сервер на ближайший по пингу.
 
-[Get IMBA VPN — first month $0.56](/auth/register)
+### Что делать владельцам Samsung и LG?
+
+Приставка с Android TV за 3-5 тысяч рублей решает вопрос радикально: VPN, YouTube и любые приложения. Альтернатива для продвинутых — VPN на роутере, тогда защищены все устройства дома сразу.
+
+### Сколько это стоит?
+
+Первый месяц — 50 ₽ вместо 249 ₽, дальше от 149 ₽ в месяц при подписке на год.
     `.trim(),
   },
   {
     slug: 'happ-setup',
-    title: 'How to Download and Set Up Happ for IMBA VPN',
-    excerpt: 'A complete guide to installing and configuring the Happ app on Android, iOS, Windows, and macOS to use IMBA VPN.',
+    title: 'Как скачать и настроить Happ для IMBA VPN',
+    excerpt: 'Пошаговая инструкция: скачиваем Happ на Android и iOS, добавляем подписку IMBA и отключаем Mux. Работает на МТС, Мегафон, Билайн, Tele2.',
     category: 'VPN',
     categoryColor: 'var(--violet)',
-    date: 'July 5, 2026',
-    readTime: '6 min',
-    ogImage: 'https://www.imba.live/blog/og-happ-setup.png',
+    date: '5 июля 2026',
+    readTime: '4 мин',
+    ogImage: 'https://www.imba.live/blog/og-happ-setup.jpg',
     content: `
-## What is Happ?
+## Что такое Happ и зачем он нужен
 
-Happ is the VPN client app that powers IMBA VPN. It supports VLESS Reality and WireGuard protocols and works on Android, iOS, Windows, macOS, and Linux. You add your IMBA subscription link to Happ, and it automatically pulls all available servers.
+Happ — это VPN-клиент с поддержкой протокола **VLESS + XTLS Reality**. Именно этот протокол использует IMBA VPN: трафик выглядит как обычный HTTPS и не определяется российскими системами блокировки (ТСПУ).
 
-## Before you start
+Другие клиенты — v2rayNG, SingBox — тоже работают, но Happ проще всего в настройке: вставляешь ссылку подписки и нажимаешь «Подключить».
 
-You need an IMBA account and your subscription link:
-1. Sign up at [imba.live](https://www.imba.live/auth/register)
-2. Activate the Start plan — the first month is $0.56
-3. In your dashboard, go to **VPN** and copy the **subscription link**
+## Шаг 1. Скачать Happ
 
-## Installing on Android
+### Android
 
-1. Open your IMBA dashboard on your Android phone
-2. Go to VPN, then Download Happ, then tap the Android link
-3. Download the APK file
-4. When prompted, allow installation from this source
-5. Install and open
+В российском Google Play Happ недоступен. Скачай APK напрямую:
 
-Note: Happ may not appear in your regional Play Store. The APK from the dashboard is the official version.
+- <a href="https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ.apk"><strong>Happ APK Stable</strong></a> — стабильная версия с GitHub Releases
+- <a href="https://github.com/Happ-proxy/happ-android/releases/latest/download/Happ_beta.apk"><strong>Happ APK Beta</strong></a> — бета с новыми функциями
+- <a href="https://files-hub.com/download/android/latest?arch=universal"><strong>Зеркало (files-hub.com)</strong></a> — если GitHub недоступен
+- После скачивания разреши установку из неизвестных источников (Настройки → Безопасность → Неизвестные источники)
 
-## Installing on iOS
+### iOS
 
-1. In your IMBA dashboard, go to VPN, then Download Happ, then iOS
-2. You'll be directed to the App Store or TestFlight depending on availability in your region
-3. Install and open Happ
+В российском App Store Happ удалён. Используй один из способов:
 
-## Installing on Windows
+- <a href="https://apps.apple.com/us/app/happ-proxy-utility/id6504287215"><strong>App Store (US/KZ)</strong></a> — зайди в App Store под зарубежным Apple ID
+- <a href="https://testflight.apple.com/join/XMls6Ckd"><strong>TestFlight (Beta)</strong></a> — бета-версия, не требует зарубежного ID
+- Для App Store создай бесплатный Apple ID с регионом Казахстан — карта не нужна
 
-1. Download the Setup .exe from your IMBA dashboard (VPN, then Download Happ, then Windows)
-2. Run the installer: Next, Next, Finish
-3. Open Happ from the Start menu
+### Windows
 
-## Installing on macOS
+- <a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/setup-Happ.x64.exe"><strong>Setup x64 .exe</strong></a> — установщик для Windows 10/11
+- <a href="https://files-hub.com/download/windows/latest?arch=x64"><strong>Зеркало (files-hub.com)</strong></a> — если GitHub недоступен
 
-1. Download the .dmg from your IMBA dashboard (VPN, then Download Happ, then macOS)
-2. Open the .dmg and drag Happ to Applications
-3. Open from Applications (you may need to right-click, then Open the first time, since it's downloaded from outside the App Store)
+### macOS
 
-## Adding your subscription link
+- <a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.macOS.universal.dmg"><strong>.dmg Universal</strong></a> — работает на Apple Silicon и Intel
+- <a href="https://apps.apple.com/us/app/happ-proxy-utility/id6504287215?platform=mac"><strong>Mac App Store</strong></a> — через зарубежный Apple ID
+- <a href="https://files-hub.com/download/macos/latest?arch=universal"><strong>Зеркало (files-hub.com)</strong></a>
 
-This step is the same on all platforms:
+### Linux
 
-1. Open Happ
-2. Tap or click the **+** button, then **Add subscription**
-3. Paste your IMBA subscription URL (copied from your dashboard)
-4. Confirm — Happ will download the server list
+- <a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.linux.x64.deb"><strong>.deb x64</strong></a> — для Ubuntu, Debian, Mint
+- <a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.linux.arm64.deb"><strong>.deb arm64</strong></a> — для Raspberry Pi и ARM-устройств
+- <a href="https://github.com/Happ-proxy/happ-desktop/releases/latest/download/Happ.linux.x64.rpm"><strong>.rpm x64</strong></a> — для Fedora, CentOS, RHEL
 
-## Critical: disable Mux
+## Шаг 2. Добавить подписку IMBA
 
-After adding the subscription, you must disable Mux before connecting:
+1. Открой Happ
+2. Нажми **«+»** (или «Добавить сервер»)
+3. Выбери **«Добавить подписку»** (Subscribe)
+4. Вставь ссылку подписки из [личного кабинета](/dashboard/vpn)
+5. Нажми **«Обновить»** — серверы загрузятся автоматически
 
-1. Long-press (or right-click) any server, then **Edit**
-2. Find the **Mux** setting, and turn it **OFF**
-3. Save
+## Шаг 3. Отключить Mux (ОБЯЗАТЕЛЬНО)
 
-Alternatively, if there's a global Mux setting in Happ's preferences, disable it there. **VLESS Reality does not work with Mux enabled.**
+Без этого VPN работать не будет:
 
-## Connecting and choosing a server
+1. В списке серверов нажми на любой сервер → **«Настройки»** (иконка шестерёнки)
+2. Найди раздел **Mux** или **Multiplex**
+3. Переключи в положение **Выкл (Off)**
+4. Сохрани
 
-1. From the server list, tap any server to select it
-2. Tap **Connect** (or the power button icon)
-3. Accept the VPN permission request on your device
-4. You're connected — look for the VPN icon in your status bar
+Mux несовместим с XTLS Reality — если не выключить, подключение зависнет на «Connecting...» навсегда.
 
-Choosing the right server: the ping shown next to each server is your latency. Lower ping means faster response. For streaming, pick a server in the country whose library you want to access. For privacy only, pick the nearest server with the lowest ping.
+## Шаг 4. Подключиться
 
-## Troubleshooting
+1. Выбери сервер (рекомендуем **Лиссабон** — самый быстрый)
+2. Нажми большую кнопку **«Подключить»**
+3. Разреши добавление VPN-конфигурации
 
-| Problem | Solution |
-|---|---|
-| Can't connect | Mux is likely still enabled — disable it |
-| Slow speeds | Switch to a different server |
-| Connection drops frequently | Try VLESS Reality on a different port (options in server settings) |
-| iOS says VPN configuration failed | Delete and reinstall the VPN profile in Settings, then VPN |
+Готово! Иконка VPN появится в статус-баре.
 
-[Start your first month for $0.56](/auth/register)
+## Альтернативные клиенты
+
+| Платформа | Клиент | Примечание |
+|-----------|--------|------------|
+| Android | v2rayNG | Более гибкий, сложнее в настройке |
+| Android | SingBox | Новый, очень быстрый |
+| iOS | Streisand | Поддерживает Reality |
+| Windows | v2rayN | Стандарт для ПК |
+| macOS | V2Box | Нативный, удобный |
+| Linux | Xray-core | CLI, максимальный контроль |
+
+Для всех этих клиентов используй ту же **ссылку подписки** из личного кабинета.
+
+## Что делать, если не подключается
+
+1. **Проверь Mux** — самая частая причина (см. Шаг 3)
+2. **Обнови подписку** в Happ (потяни вниз или кнопка «Refresh»)
+3. **Смени сервер** — попробуй другую локацию
+4. **Проверь тариф** — VPN доступен при активной подписке IMBA
+5. Напиши в [поддержку](/dashboard) — ответим в течение часа
+
+## Частые вопросы
+
+### Почему Happ нет в Google Play и российском App Store?
+
+Роскомнадзор обязал магазины удалить VPN-приложения. Happ распространяется через GitHub Releases (APK для Android) и зарубежный App Store или TestFlight для iOS.
+
+### Можно ли использовать Happ без ссылки подписки IMBA?
+
+Happ работает с любым VLESS/Reality-сервером, но без подписки IMBA ты сам отвечаешь за настройку. Ссылка из кабинета IMBA автоматически подгружает все доступные серверы и обновляет их при смене.
+
+### Сколько устройств можно подключить одновременно?
+
+На тарифе IMBA COMBO — до 5 устройств одновременно. Ссылка подписки одна — её можно вставить в Happ на всех устройствах.
     `.trim(),
   },
   {
     slug: 'vpn-android',
-    title: 'VPN on Android in 2026: The Complete Setup Guide',
-    excerpt: 'How to install IMBA VPN on any Android phone in under 5 minutes — using the Happ app with VLESS Reality protocol.',
+    title: 'VPN на Android в 2026: установка через APK за 5 минут',
+    excerpt: 'Как установить VPN на Android, если в российском Google Play приложений нет: скачиваем Happ через APK, подключаем VLESS Reality. Пошагово, первый месяц 50 ₽.',
     category: 'VPN',
     categoryColor: 'var(--violet)',
-    date: 'July 15, 2026',
-    readTime: '5 min',
-    ogImage: 'https://www.imba.live/blog/og-vpn-android.png',
+    date: '15 июля 2026',
+    readTime: '5 мин',
+    ogImage: 'https://www.imba.live/blog/og-vpn-android.jpg',
     content: `
-## Why standard VPN apps don't work everywhere
+## Почему в Google Play нет VPN и что делать
 
-Most VPN apps on the Play Store use OpenVPN or WireGuard. These protocols have recognizable traffic patterns — DPI systems in China, UAE, Turkey, and other countries identify and block them. The result: your VPN connects, then stops working. Or doesn't connect at all.
+С 2024–2025 года Google удаляет VPN-приложения из российского Google Play по требованиям регулятора (в феврале 2026 суд оштрафовал Google на 22,8 млн ₽ именно за VPN-приложения в сторе). Решение стандартное для Android — установка через APK-файл напрямую. Это безопасно, если качать с официального сайта сервиса, а не со сторонних форумов.
 
-IMBA VPN uses VLESS Reality, which looks like regular HTTPS traffic to your ISP. It passes deep packet inspection in every major censored network.
+## Шаг 1. Зарегистрируйся и забери первый месяц за 50 ₽
 
-## What you need
+Создай аккаунт на <a href="https://www.imba.live/auth/register">imba.live</a> — нужен только email. Затем в кабинете нажми «Забрать месяц за 50 ₽» — активируется тариф Старт: VPN на месяц без ограничений по трафику. Дальше от 149 ₽ в месяц при подписке на год.
 
-- Any Android phone running Android 5.0 or later
-- Your IMBA subscription link (from your dashboard)
-- 5 minutes
+## Шаг 2. Скачай и установи Happ (APK)
 
-## Step 1: Create your IMBA account
+1. В кабинете IMBA → раздел VPN → кнопка **APK Stable** (или «Зеркало», если основная ссылка не открывается)
+2. Открой скачанный файл. Android спросит разрешение на установку из неизвестных источников — разреши для браузера (Настройки → Безопасность → Установка неизвестных приложений)
+3. Установи Happ
 
-Sign up at [imba.live](https://www.imba.live/auth/register) with your email. Activate the Start plan in your dashboard — the first month is $0.56.
+## Шаг 3. Добавь подписку
 
-## Step 2: Copy your subscription link
+Скопируй ссылку подписки из кабинета (блок «Happ — ссылка подписки» → «Копировать»). В Happ: «+» → «Добавить подписку» → вставь ссылку. Список серверов подтянется автоматически.
 
-In your dashboard, go to VPN, find the subscription link block, and tap **Copy**.
+## Шаг 4. Отключи Mux и подключись
 
-## Step 3: Download and install Happ
+Настройки сервера → **Mux → выключить** (обязательно, иначе соединение не установится). Выбери сервер, нажми «Подключить», подтверди системный запрос Android на создание VPN-подключения. Готово.
 
-Happ may not be available in your regional Play Store. Download the APK directly:
+## Работает на всех операторах
 
-1. In your IMBA dashboard, go to VPN, then **Download Happ**, then Android
-2. On your phone, open the downloaded APK
-3. If prompted, tap **Settings** to allow installation from this source, then go back and install
-4. Open Happ
+VLESS Reality стабилен на МТС, Мегафоне, Билайне и Tele2 — в том числе в Москве и Питере, где DPI-системы самые агрессивные. Если конкретный сервер тормозит на твоём операторе — просто переключись на соседний. Подробнее о протоколах — в <a href="/blog/vpn-russia-2026">разборе VPN в России 2026</a>.
 
-## Step 4: Add your subscription
+## Частые вопросы
 
-1. In Happ, tap **+**, then **Add subscription**
-2. Paste your subscription link
-3. Tap OK — the server list loads automatically
+### Безопасно ли ставить APK не из Google Play?
 
-## Step 5: Disable Mux (required)
+Да, если качаешь с официального сайта сервиса. APK с форумов и файлообменников — нет: туда часто вшивают рекламные модули. Ссылки IMBA ведут на официальную сборку Happ.
 
-1. Long-press any server in the list, then **Edit**
-2. Find **Mux**, and turn it **OFF**
-3. Save
+### Какой VPN работает на Android в России?
 
-This is mandatory. VLESS Reality won't work with Mux enabled.
+Тот, что использует протоколы с маскировкой — VLESS Reality. Приложения на OpenVPN/WireGuard из зарубежного Google Play работают нестабильно. <a href="/blog/vpn-russia-2026">Разбор протоколов</a>.
 
-## Step 6: Connect
+### Будет ли VPN работать на планшете и ТВ-приставке?
 
-Tap a server, then tap **Connect**, then accept the VPN permission prompt.
+Да. Для планшета — эта же инструкция. Для телевизора и приставки на Android TV — <a href="/blog/vpn-smart-tv">отдельный гайд</a>.
 
-You're connected. Verify by opening a blocked website or checking your IP at whatismyip.com.
+### Одна подписка — сколько устройств?
 
-## Battery and performance
-
-VLESS Reality uses minimal battery — XTLS avoids double encryption, so the overhead is close to zero. You won't notice the VPN running in terms of battery life.
-
-## Frequently asked questions
-
-### Does it work on older Android phones?
-
-Happ supports Android 5.0+. Performance may be limited on very old hardware, but it will function.
-
-### Can I use one subscription on multiple phones?
-
-Yes. Paste the same subscription link into Happ on any number of devices.
-
-### What if the APK gets blocked?
-
-Your IMBA dashboard always has the latest download links, including mirrors. If one link is blocked, use the mirror.
-
-[Start your first month for $0.56](/auth/register)
+Несколько: та же ссылка подписки работает на <a href="/blog/vpn-na-kompyutere">компьютере</a>, <a href="/blog/vpn-iphone">iPhone</a> и <a href="/blog/vpn-smart-tv">телевизоре</a>.
     `.trim(),
   },
   {
     slug: 'vpn-iphone',
-    title: 'VPN on iPhone in 2026: 5-Minute Setup Guide',
-    excerpt: 'Install IMBA VPN on your iPhone with the Happ app and VLESS Reality protocol. Works where other VPNs get blocked.',
+    title: 'VPN на iPhone в 2026: установка за 5 минут',
+    excerpt: 'Как установить VPN на iPhone: приложение Happ из App Store или TestFlight, протокол VLESS Reality, настройка за 5 минут. Первый месяц 50 ₽. Работает на iOS 15+.',
     category: 'VPN',
     categoryColor: 'var(--violet)',
-    date: 'July 15, 2026',
-    readTime: '4 min',
-    ogImage: 'https://www.imba.live/blog/og-vpn-iphone.png',
+    date: '15 июля 2026',
+    readTime: '4 мин',
+    ogImage: 'https://www.imba.live/blog/og-vpn-iphone.jpg',
     content: `
-## Why most VPN apps on the App Store don't work in censored countries
+## Особенность iPhone: App Store и регион
 
-VPN apps available in Apple's regional App Stores are frequently removed at the request of local authorities. Apps that remain often use protocols (OpenVPN, WireGuard) that get blocked by DPI systems anyway.
+Apple удаляет часть VPN-приложений из российского App Store по требованию регулятора. У Happ два пути установки: обычный App Store (если приложение доступно в твоём регионе или у тебя зарубежный Apple ID) и TestFlight — официальная бета-платформа Apple, доступная в России. Оба варианта — по ссылкам из кабинета IMBA, оба бесплатны.
 
-IMBA VPN uses VLESS Reality — a protocol that makes your VPN traffic look like HTTPS to your carrier. It works in China, UAE, Turkey, and other restricted networks.
+## Шаг 1. Зарегистрируйся и забери первый месяц за 50 ₽
 
-## What you need
+Создай аккаунт на <a href="https://www.imba.live/auth/register">imba.live</a> — нужен только email. Затем в кабинете нажми «Забрать месяц за 50 ₽» — активируется тариф Старт: VPN на месяц без ограничений по трафику. Дальше от 149 ₽ в месяц при подписке на год. Кстати, <a href="/blog/esim-iphone-setup">как поставить eSIM на iPhone</a>.
 
-- iPhone running iOS 14 or later
-- An IMBA account with your subscription link
-- 5 minutes
+## Шаг 2. Установи Happ
 
-## Step 1: Create your account and get your subscription link
+- **App Store** — кнопка в кабинете IMBA. Если приложение не находится, значит недоступно в регионе твоего Apple ID → второй вариант
+- **TestFlight (Beta)** — установи TestFlight из App Store (он доступен в РФ), затем перейди по ссылке из кабинета и установи Happ через него
 
-Sign up at [imba.live](https://www.imba.live/auth/register). Activate the Start plan, and copy your subscription link from the VPN section of your dashboard.
+## Шаг 3. Добавь подписку
 
-## Step 2: Install Happ on iPhone
+В кабинете скопируй ссылку из блока «Happ — ссылка подписки». Открой Happ → «+» → «Добавить подписку» → вставь. Серверы IMBA появятся в списке.
 
-Depending on your App Store region, you have two options:
+## Шаг 4. Отключи Mux и подключись
 
-**Option A — App Store:**
-In your IMBA dashboard, go to VPN, then Download Happ, then iOS. If the App Store link is available in your region, install directly.
+Настройки сервера → **Mux → выключить** (без этого не заработает). Выбери сервер → «Подключить» → iOS попросит разрешение на добавление VPN-конфигурации → «Разрешить» (понадобится Face ID/код). В статус-баре появится значок VPN.
 
-**Option B — TestFlight:**
-If the App Store version isn't available in your region, use the TestFlight link from your dashboard. TestFlight is Apple's official beta app distribution platform — no sideloading required.
+## Если не работает
 
-## Step 3: Add your subscription
+- Проверь Mux — выключен ли
+- Смени сервер: пинг каждого виден в кабинете
+- После обновления iOS иногда слетает VPN-профиль — переподключись в Happ
+- Не помогло — поддержка в кабинете
 
-1. Open Happ
-2. Tap **+**, then **Add subscription**
-3. Paste your IMBA subscription link
-4. Tap OK
+## Частые вопросы
 
-Happ downloads the server list automatically.
+### Работает ли VPN на iPhone в России?
 
-## Step 4: Disable Mux
+Да, на протоколе VLESS Reality — он маскирует трафик под обычный HTTPS и работает на МТС, Мегафоне, Билайне и домашнем Wi-Fi. <a href="/blog/vpn-russia-2026">Разбор протоколов</a>.
 
-1. Long-press a server, then **Edit**
-2. Find **Mux**, and set it to **OFF**
-3. Save
+### Нужен ли зарубежный Apple ID?
 
-Required step — VLESS Reality doesn't work with Mux enabled.
+Не обязательно: если Happ недоступен в твоём App Store, используй TestFlight — он работает с российским Apple ID.
 
-## Step 5: Connect
+### Сажает ли VPN батарею?
 
-Tap a server, then tap **Connect**, then approve the VPN configuration request (you'll see "VPN" in your status bar when connected).
+VLESS Reality экономичнее классических протоколов: шифрование легче, фоновая нагрузка минимальна. На практике разница в расходе батареи — единицы процентов.
 
-## Tips
+### Одна подписка на iPhone и другие устройства?
 
-- **Lowest ping is fastest**: the dashboard shows server latency. Pick the lowest ping for general use
-- **Streaming**: pick a server in the country whose content library you want to access
-- **Always-on VPN**: in iOS Settings, then VPN, then IMBA, you can set it to always reconnect if the connection drops
-
-## Troubleshooting
-
-**"Cannot connect to the server"** — check that Mux is disabled. This is the cause in 90% of cases.
-
-**App disappeared from App Store** — use the TestFlight version from your dashboard. Apple periodically removes VPN apps at local authority requests; TestFlight bypasses this.
-
-**Slow speeds** — try a different server. Geographic distance matters; pick servers closer to you for everyday use.
-
-[Start your first month for $0.56](/auth/register)
-    `.trim(),
-  },
-  {
-    slug: 'eu-chat-control-vpn',
-    title: 'EU Chat Control: What It Means for Your Privacy and Why You Need a VPN',
-    excerpt: 'The EU is pushing to scan every private message you send. Here\'s what Chat Control actually does, which countries oppose it, and how to protect yourself.',
-    category: 'Privacy',
-    categoryColor: 'var(--violet)',
-    date: 'July 28, 2026',
-    readTime: '7 min',
-    content: `
-## The EU wants to read your messages
-
-Chat Control is a proposed EU regulation that would require messaging platforms to scan every message, photo, and video you send for illegal content. Not just metadata. The actual content of your private conversations.
-
-The European Commission first proposed this in 2022. After years of debate, the regulation is still advancing through the legislative process in 2026, with several member states pushing for adoption despite fierce opposition from privacy advocates, cryptographers, and even some EU governments.
-
-## How Chat Control works
-
-The proposal requires messaging services (WhatsApp, Signal, Telegram, iMessage, and others) to implement client-side scanning. Before a message is encrypted and sent, software on your device would analyze it and flag anything the system considers suspicious.
-
-**What gets scanned:**
-- All images and videos sent in private chats
-- Text messages in certain contexts
-- Links shared in conversations
-
-**The technical problem:** to scan messages before encryption, the platform must either break end-to-end encryption or install scanning software directly on your device. Both approaches fundamentally undermine the security model that protects your private communications.
-
-## Why cryptographers say it can't work safely
-
-Over 300 security researchers signed an open letter warning that there is no technical way to implement client-side scanning without creating vulnerabilities that attackers can exploit. The scanning system itself becomes an attack surface.
-
-Once a backdoor exists for "authorized" scanning, it can be exploited by hackers, foreign governments, and anyone who discovers the vulnerability. The history of surveillance backdoors confirms this: every one has eventually been compromised.
-
-## Which EU countries oppose Chat Control
-
-Several EU member states have pushed back:
-
-| Country | Position |
-|---|---|
-| Germany | Strongly opposed, citing constitutional privacy protections |
-| Austria | Opposed |
-| Netherlands | Opposed |
-| Poland | Opposed |
-| Ireland | Raised concerns about compatibility with EU privacy law |
-| France | Mixed signals, leaning toward targeted measures |
-
-Germany's opposition has been the most vocal, with the government calling the proposal "incompatible with European values of privacy and data protection."
-
-## What this means for you right now
-
-Even before Chat Control becomes law, the debate has shifted the landscape:
-
-- **Messaging apps are preparing compliance mechanisms** that could weaken encryption in EU-regulated versions
-- **EU-based email and cloud providers** may be required to scan stored content
-- **VPN usage in Europe has surged** as users look for ways to maintain privacy regardless of what regulations pass
-
-## How a VPN helps
-
-A VPN doesn't prevent client-side scanning (that happens on your device before the data leaves). But it protects you in several important ways:
-
-- **Encrypts all your internet traffic** so your ISP can't see what services you use, what websites you visit, or build a profile of your online behavior
-- **Prevents traffic analysis** that could be used to identify which encrypted messaging services you're using and when
-- **Gives you access to services hosted outside the EU** that aren't subject to Chat Control requirements
-- **Protects against network-level surveillance** that Chat Control's infrastructure could enable
-
-Combined with privacy-focused messaging apps and good operational security, a VPN is one layer in a practical privacy strategy.
-
-## The bigger picture
-
-Chat Control is part of a global trend: governments pushing to weaken encryption under the justification of public safety. The UK's Online Safety Act, Australia's Assistance and Access Act, and similar proposals in the US follow the same logic.
-
-The technical reality hasn't changed: you cannot create a system that scans private communications for governments without also creating a system that can be exploited by criminals, foreign intelligence services, and authoritarian regimes.
-
-[Protect your privacy with IMBA VPN](/auth/register)
-    `.trim(),
-  },
-  {
-    slug: 'turkey-instagram-ban-vpn',
-    title: 'Turkey Blocked Instagram Again: How to Get Access Back',
-    excerpt: 'Turkey has a long history of blocking social media platforms. Here\'s why Instagram keeps getting banned and how to bypass the block with a VPN.',
-    category: 'VPN',
-    categoryColor: 'var(--violet)',
-    date: 'July 25, 2026',
-    readTime: '5 min',
-    content: `
-## Turkey and social media blocks
-
-Turkey is one of the most active countries in the world when it comes to blocking social media. Wikipedia was blocked for over two years (2017-2020). Twitter (now X) has been throttled or blocked multiple times. And Instagram has faced repeated bans, sometimes lasting weeks.
-
-The pattern is consistent: a political event or public controversy triggers a government order, and Turkish ISPs block access to the platform within hours. For Turkey's 85 million residents and the millions of tourists visiting each year, this means waking up one morning to find Instagram, X, or YouTube simply not loading.
-
-## Why Instagram gets blocked in Turkey
-
-Turkey's Radio and Television Supreme Council (RTUK) and the Information and Communication Technologies Authority (BTK) have broad powers to order blocks on websites and platforms. Common triggers:
-
-- **Political content** that the government considers harmful to national security
-- **Refusal to comply** with Turkish content removal orders (this was the reason for the 2024 Instagram block)
-- **Disinformation laws** that require platforms to remove content within hours of a government request
-- **Election periods** when social media access is sometimes restricted
-
-The blocks are implemented at the ISP level using DNS filtering and IP blocking. Most Turkish ISPs comply immediately.
-
-## How to bypass the Instagram block
-
-A VPN routes your traffic through a server outside Turkey, making it appear as if you're browsing from another country. Turkish ISPs can't block what they can't see.
-
-**Step 1: Install IMBA VPN before you need it**
-
-Don't wait for the next block. Set up your VPN now:
-1. Sign up at [imba.live](https://www.imba.live/auth/register)
-2. Install the Happ app on your phone
-3. Add your subscription link and disable Mux
-4. Connect to any European server (Germany and Netherlands have the lowest latency from Turkey)
-
-**Step 2: When a block happens**
-
-1. Open Happ
-2. Connect to any server outside Turkey
-3. Open Instagram normally
-
-That's it. The block is at the Turkish ISP level. Once your traffic exits through a VPN server in Germany or the Netherlands, Instagram works as usual.
-
-## Why VLESS Reality matters in Turkey
-
-Turkey's DPI systems are moderately aggressive. They can identify and block standard VPN protocols like OpenVPN and sometimes WireGuard. IMBA uses VLESS Reality, which makes your VPN traffic look like a normal HTTPS connection. Turkish ISPs see what appears to be regular web browsing and let it through.
-
-This is why free VPN apps often stop working during Turkish blocks: they use detectable protocols. VLESS Reality has remained stable through every recent Turkish blocking event.
-
-## For tourists visiting Turkey
-
-If you're traveling to Turkey:
-- **Install your VPN before you arrive.** VPN download sites themselves are sometimes blocked during major censorship events
-- **Get an IMBA eSIM** for cheap local data (instead of paying roaming fees)
-- **Keep Happ connected** for unrestricted access to all your apps and services
-
-Turkey has excellent mobile coverage (Turkcell and Vodafone TR provide strong 4G/5G), but your internet experience depends on whether the government has decided to block something that week.
-
-## Services commonly blocked in Turkey
-
-| Service | Block history |
-|---|---|
-| Instagram | Multiple blocks, most recently 2024 |
-| Twitter/X | Repeatedly throttled and blocked since 2014 |
-| Wikipedia | Blocked 2017-2020 |
-| YouTube | Blocked 2008-2010, throttled since |
-| Various news sites | Regularly blocked |
-
-[Get IMBA VPN — works in Turkey](/auth/register)
-    `.trim(),
-  },
-  {
-    slug: 'uk-online-safety-act-vpn',
-    title: 'UK Online Safety Act: How It Affects Your Internet and What You Can Do',
-    excerpt: 'The UK\'s Online Safety Act gives Ofcom power to order platforms to scan encrypted messages. Here\'s what it means for privacy in Britain.',
-    category: 'Privacy',
-    categoryColor: 'var(--violet)',
-    date: 'July 22, 2026',
-    readTime: '6 min',
-    content: `
-## What the Online Safety Act actually does
-
-The UK Online Safety Act became law in October 2023. It gives Ofcom, the UK's communications regulator, sweeping powers to regulate online platforms, including the ability to require platforms to use "accredited technology" to scan messages for illegal content.
-
-This is not theoretical. Ofcom has been issuing codes of practice and enforcement guidance throughout 2024-2026, and platforms operating in the UK are adapting their services to comply.
-
-**Key provisions:**
-- Platforms must use automated tools to detect and remove illegal content
-- Ofcom can require scanning of encrypted messages using "accredited technology"
-- Age verification is required for platforms hosting content harmful to children
-- Platforms face fines of up to 10% of global revenue for non-compliance
-- Senior managers can face criminal prosecution
-
-## The encryption problem
-
-The most controversial provision is Section 122, which allows Ofcom to issue "technology notices" requiring platforms to identify illegal content in encrypted messages. Signal and WhatsApp have both threatened to leave the UK market rather than compromise their encryption.
-
-As of 2026, Ofcom has acknowledged that no technology currently exists that can scan encrypted messages without breaking the encryption itself. But the legal power remains on the books, and platforms must comply if and when Ofcom issues a technology notice.
-
-## What's already changed
-
-Even without fully exercising its scanning powers, the Online Safety Act has already affected internet use in the UK:
-
-- **Age verification walls** are appearing on more websites, requiring users to prove their age through ID uploads or facial recognition
-- **VPN usage in the UK has increased significantly** as users seek to avoid age verification and maintain privacy
-- **Some smaller platforms have geo-blocked UK users** rather than invest in compliance infrastructure
-- **Content moderation has become more aggressive** across platforms serving UK users
-
-## How VPN usage is changing in the UK
-
-The UK has traditionally been a low-VPN-usage country compared to Germany or the Netherlands. That's changing. According to industry data, UK VPN adoption grew by over 40% in the 18 months following the Act's passage.
-
-The primary drivers:
-- Avoiding age verification on adult content sites
-- Maintaining privacy in the face of potential message scanning
-- Accessing content blocked or restricted in the UK
-- General distrust of government surveillance powers
-
-## What a VPN does and doesn't protect
-
-**A VPN protects:**
-- Your browsing history from your ISP (BT, Virgin Media, Sky, etc.)
-- Your IP address from websites and services
-- Your location data from geo-restriction systems
-- Your traffic from network-level monitoring
-
-**A VPN doesn't protect against:**
-- Client-side scanning (if a platform scans messages on your device before sending)
-- Content you voluntarily upload to platforms that comply with Ofcom's requirements
-- Age verification that uses device-level checks rather than IP-based geo-detection
-
-## Practical steps for UK residents
-
-1. **Use a VPN** to encrypt your internet traffic and prevent ISP-level monitoring. IMBA VPN uses VLESS Reality, which is indistinguishable from normal HTTPS traffic
-2. **Choose messaging apps carefully.** Signal remains the gold standard for encrypted messaging and has committed to leaving the UK rather than compromising encryption
-3. **Be aware of what you share on platforms** that comply with UK scanning requirements
-4. **Stay informed** about Ofcom's enforcement actions and any technology notices issued
-
-The Online Safety Act represents a fundamental shift in how the UK government approaches internet regulation. Whether you agree with its goals or not, understanding what it does and protecting your privacy accordingly is practical, not political.
-
-[Start protecting your privacy](/auth/register)
-    `.trim(),
-  },
-  {
-    slug: 'france-hadopi-vpn-torrents',
-    title: 'Torrenting in France: HADOPI, Arcom, and Why You Need a VPN',
-    excerpt: 'France has the strictest anti-piracy enforcement in Europe. Arcom (formerly HADOPI) monitors torrents and sends fines. Here\'s how it works.',
-    category: 'Privacy',
-    categoryColor: 'var(--violet)',
-    date: 'July 18, 2026',
-    readTime: '5 min',
-    content: `
-## France takes torrenting seriously
-
-France operates the most aggressive anti-piracy system in Europe. Since 2009, the HADOPI agency (now merged into Arcom) has monitored peer-to-peer file sharing and sent millions of warning notices to French internet users. Unlike most EU countries where piracy enforcement is theoretical, in France it results in real fines.
-
-## How the Arcom system works
-
-Arcom uses a three-strike graduated response:
-
-**Strike 1:** An email warning. Arcom monitors public torrent swarms, collects IP addresses of French users downloading copyrighted content, and sends a notice through your ISP.
-
-**Strike 2:** A registered letter. If you're caught again within six months, you receive a formal letter by post.
-
-**Strike 3:** Your case is referred to a judge. Penalties can include fines up to 1,500 euros and, in theory, internet suspension (though disconnection is rarely applied).
-
-Since 2010, Arcom and its predecessor have sent over 14 million first warnings and hundreds of thousands of second warnings. Thousands of cases have been referred for prosecution.
-
-## What Arcom monitors
-
-Arcom specifically monitors **peer-to-peer networks** (BitTorrent). When you download a torrent, your IP address is visible to everyone in the swarm, including Arcom's monitoring agents.
-
-**Monitored:**
-- BitTorrent downloads of copyrighted movies, music, TV shows, software, and games
-- Any P2P protocol where your IP is publicly visible
-
-**Not directly monitored:**
-- Direct downloads (file hosting sites)
-- Streaming sites
-- VPN-encrypted traffic (Arcom sees the VPN server's IP, not yours)
-
-## Why a VPN is the standard solution in France
-
-A VPN replaces your real IP address with the VPN server's IP address. When Arcom scans a torrent swarm, they see the VPN server's IP, not your home connection. Since the VPN server isn't a French ISP subscriber, Arcom can't send a warning.
-
-This is why France has one of the highest VPN adoption rates in Western Europe. It's not about ideology. It's about avoiding a 1,500-euro fine.
-
-## Choosing the right VPN for France
-
-Not all VPNs are equal for this use case:
-
-- **No-log policy is essential.** If Arcom requests logs from a VPN provider, a provider with no logs has nothing to hand over. IMBA keeps zero connection logs
-- **Server location matters.** Use servers in countries with no data retention agreements with France (Switzerland, Netherlands, Panama)
-- **Kill switch.** If your VPN connection drops for a second while torrenting, your real IP is exposed to the swarm. Happ includes a kill switch
-- **Speed.** Torrenting generates heavy traffic. VLESS Reality with XTLS has minimal speed overhead because it avoids double encryption
-
-## Legal context
-
-Using a VPN in France is completely legal. The French government has not banned VPNs, and there are no laws restricting their use. What's illegal is downloading copyrighted content without authorization, not the tool you use to do it.
-
-That said, a VPN is the practical reality of internet use in France for anyone who uses peer-to-peer networks.
-
-## Quick setup
-
-1. Sign up at [imba.live](https://www.imba.live/auth/register) and activate the Start plan (first month $0.56)
-2. Install Happ on your device
-3. Connect to a Netherlands or Switzerland server
-4. Enable the kill switch in Happ settings
-5. Torrent normally. Arcom sees the VPN server, not you
-
-[Get IMBA VPN — no logs, no fines](/auth/register)
-    `.trim(),
-  },
-  {
-    slug: 'germany-privacy-vpn',
-    title: 'Why Germans Use VPNs More Than Anyone Else in Western Europe',
-    excerpt: 'Germany has the strongest privacy culture in Europe. Here\'s why millions of Germans use VPNs daily, and what the rest of Europe can learn.',
-    category: 'Privacy',
-    categoryColor: 'var(--violet)',
-    date: 'July 15, 2026',
-    readTime: '6 min',
-    content: `
-## Privacy is a German value
-
-Germany has the highest VPN adoption rate in Western Europe. This isn't accidental. It's the product of a specific history and a legal culture that treats privacy as a fundamental right, not a convenience.
-
-Two historical forces shaped this: the Gestapo's surveillance apparatus under Nazi Germany, and the Stasi's pervasive monitoring of East German citizens until 1989. When reunification happened, millions of people discovered their Stasi files and learned that neighbors, colleagues, and even family members had been informing on them. The lesson was visceral: surveillance infrastructure, once built, will be used.
-
-This history is why Germany's Federal Constitutional Court has recognized an explicit right to "informational self-determination" (informationelle Selbstbestimmung) since 1983. It's why Germany was the strongest EU voice against Chat Control. And it's why ordinary Germans are more likely to use privacy tools than citizens of any other Western European country.
-
-## The legal landscape
-
-Germany's privacy protections go beyond the GDPR:
-
-- **Bundesdatenschutzgesetz (BDSG):** Germany's federal data protection law adds requirements on top of the GDPR, particularly around employee monitoring and video surveillance
-- **Telecommunications Act (TKG):** ISPs must retain certain connection data, but content data is protected. Court challenges have repeatedly limited the scope of data retention
-- **Right to informational self-determination:** A constitutional right that limits what the government can collect about citizens, even for law enforcement purposes
-
-Despite these strong protections, German internet users are pragmatic. They know that legal protections are only as strong as their enforcement, and they use technical tools to back up legal guarantees.
-
-## What Germans use VPNs for
-
-German VPN usage isn't primarily about bypassing censorship (Germany has relatively few blocked websites). The motivations are different from Turkey or China:
-
-**Privacy from ISPs and advertisers:**
-German ISPs are required to retain connection metadata. A VPN prevents them from seeing which websites you visit, making it impossible to build a browsing profile.
-
-**Protection on public Wi-Fi:**
-Germany's extensive public Wi-Fi network in cafes, trains (Deutsche Bahn), and public spaces is convenient but unencrypted. A VPN encrypts all traffic on these networks.
-
-**Streaming access:**
-Germans pay some of the highest prices for streaming content in Europe, and many shows available on US Netflix or UK BBC iPlayer aren't available on German platforms. A VPN unlocks these libraries.
-
-**Professional requirements:**
-Germany's strong engineering and IT sector means many users need VPNs for work: accessing company resources, protecting client data during remote work, and maintaining confidentiality.
-
-**Abmahnung avoidance:**
-Germany has an aggressive copyright enforcement system. Law firms send "Abmahnungen" (cease-and-desist letters) demanding 500-1,500 euros from users caught downloading copyrighted material via torrents. Unlike France's government-run Arcom, this is a private industry: law firms monitor torrent swarms and send letters directly to ISP subscribers. VPN usage is the standard defense.
-
-## The Abmahnung industry
-
-Germany's copyright warning letter system is unique in Europe. Specialized law firms (Waldorf Frommer, Rasch, and others) monitor BitTorrent swarms, collect German IP addresses, obtain subscriber information from ISPs through court orders, and send demand letters.
-
-The typical demand: 500-1,500 euros for a single download, plus legal fees. The system processes hundreds of thousands of cases per year. Whether you actually downloaded the content, or someone on your Wi-Fi network did, you as the connection holder are liable under German law (Störerhaftung), though recent court decisions have limited this liability somewhat.
-
-A VPN prevents your IP from appearing in the torrent swarm. No IP, no court order, no letter.
-
-## VPN adoption by the numbers
-
-Germany consistently ranks as the #1 or #2 market for VPN services in Western Europe:
-
-| Country | VPN adoption (% of internet users) |
-|---|---|
-| Germany | 32-38% |
-| UK | 20-25% |
-| France | 25-30% |
-| Spain | 18-22% |
-| Italy | 15-20% |
-
-These numbers have been growing year over year, driven by increasing awareness of data collection practices and the political debate around Chat Control.
-
-## Why IMBA works well for German users
-
-- **No-log policy:** IMBA keeps zero connection logs, aligning with German privacy expectations
-- **VLESS Reality protocol:** indistinguishable from normal HTTPS, important as DPI technology becomes more common across European ISPs
-- **European servers with low latency:** connect to nearby servers for minimal speed impact
-- **Costa Rica jurisdiction:** outside EU data retention requirements and not subject to German or EU government data requests
-
-[Start your first month for $0.56](/auth/register)
+Да: та же ссылка работает на <a href="/blog/vpn-na-kompyutere">компьютере</a>, <a href="/blog/vpn-android">Android</a> и <a href="/blog/vpn-smart-tv">телевизоре</a>.
     `.trim(),
   },
 ]
 
 export function getPost(slug: string): Post | undefined {
-  return posts.find(p => p.slug === slug)
+  return posts.find((p) => p.slug === slug)
 }

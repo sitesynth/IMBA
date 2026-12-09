@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "rev": 123,
+  "rev": 124,
   "screen": "home",
   "top": [
     {
@@ -183,7 +183,7 @@
       "type": "marquee",
       "show_if": "{{panel_notice}}==",
       "options": {
-        "items": "FREE MTPROXY ДЛЯ TELEGRAM|ТЕЛЕГА ВСЕГДА ЕДЕТ|БЕЗ VPN И БЕЗ ПОДПИСКИ|ВКЛЮЧИ В КАБИНЕТЕ",
+        "items": "FREE ВЕБ-ПРОКСИ ДЛЯ TELEGRAM|ТЕЛЕГА ВСЕГДА ЕДЕТ|БЕЗ VPN И БЕЗ ПОДПИСКИ|ВКЛЮЧИ В КАБИНЕТЕ",
         "speed": "75",
         "bg": "#E2CCFF",
         "color": "#111111",
