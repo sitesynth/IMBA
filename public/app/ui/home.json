@@ -1,6 +1,6 @@
 {
   "schema": 4,
-  "rev": 124,
+  "rev": 125,
   "screen": "home",
   "top": [
     {
@@ -26,7 +26,12 @@
         },
         {
           "type": "spacer",
-          "width": 18
+          "width": 18,
+          "when": {
+            "platform": [
+              "desktop"
+            ]
+          }
         },
         {
           "type": "spacer",
@@ -90,6 +95,11 @@
         },
         {
           "type": "menu",
+          "when": {
+            "platform": [
+              "desktop"
+            ]
+          },
           "children": [
             {
               "type": "button",
@@ -145,10 +155,7 @@
               "icon": "close",
               "when": {
                 "platform": [
-                  "desktop",
-                  "android",
-                  "ios",
-                  "windows"
+                  "desktop"
                 ]
               },
               "i18n": {
