@@ -1,9 +1,14 @@
 {
   "schema": 1,
-  "rev": 62,
+  "rev": 63,
   "screen": "topup",
   "on_open": {
-    "name": "refresh_account"
+    "name": "api",
+    "method": "GET",
+    "url": "/v1/payments/verify",
+    "then": {
+      "name": "refresh_account"
+    }
   },
   "top": [
     {
@@ -129,7 +134,7 @@
                       "amount_rub": "{{form.amount}}",
                       "success_url": "https://imba.run/dashboard/billing/topup/result"
                     },
-                    "success_text": "Открыли страницу оплаты. После оплаты вернитесь сюда и нажмите «Обновить баланс»."
+                    "success_text": "Открыли страницу оплаты. Деньги зачислятся сами в течение пары минут. Уже оплатили? Нажмите «Обновить баланс»."
                   }
                 }
               ],
@@ -147,8 +152,12 @@
             "en": "Refresh balance"
           },
           "action": {
-            "name": "refresh_account",
-            "then": null
+            "name": "api",
+            "method": "GET",
+            "url": "/v1/payments/verify",
+            "then": {
+              "name": "refresh_account"
+            }
           }
         }
       ]
