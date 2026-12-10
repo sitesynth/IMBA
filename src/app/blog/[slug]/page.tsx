@@ -10,6 +10,10 @@ import { ImbaMacApp } from '@/components/ImbaMacApp'
 import { SITE_URL } from '@/lib/site'
 
 const COVERS: Record<string, () => React.ReactNode> = {
+  'imba-app-windows-android': () => (<>
+    <img src="/blog/imba-app-windows-android.jpg" alt="IMBA is now on Windows and Android" width={1344} height={756} className="w-full mb-6" style={{ border: '2px solid var(--ink)', boxShadow: '5px 5px 0 0 var(--ink)' }} />
+    <ImbaMacApp locale="en" big />
+  </>),
   'imba-app-macos': () => (<>
     <img src="/blog/imba-app-macos.jpg" alt="IMBA is now on Mac: our own macOS app" width={1600} height={900} className="w-full mb-6" style={{ border: '2px solid var(--ink)', boxShadow: '5px 5px 0 0 var(--ink)' }} />
     <ImbaMacApp locale="en" big />

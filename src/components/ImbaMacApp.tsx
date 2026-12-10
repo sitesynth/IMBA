@@ -9,6 +9,12 @@ export const IMBA_MAC_URLS = {
 export const IMBA_ANDROID_URL =
   'https://github.com/sitesynth/imba-client/releases/download/v4.0.0-android/IMBA-Android.apk'
 
+const WINDOWS = 'https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows'
+export const IMBA_WINDOWS_URLS = {
+  x64: `${WINDOWS}/IMBA-4.0.0-x64-installer.exe`,
+  arm: `${WINDOWS}/IMBA-4.0.0-arm64-installer.exe`,
+}
+
 export function ImbaMacApp({ locale = 'en', big = false }: { locale?: string; big?: boolean }) {
   const ru = locale !== 'en'
   return (
@@ -20,10 +26,10 @@ export function ImbaMacApp({ locale = 'en', big = false }: { locale?: string; bi
         <span className="chip" style={{ background: 'var(--paper)', borderColor: 'var(--ink)' }}>
           {ru ? 'Новинка' : 'New'}
         </span>
-        <span className="text-xs font-extrabold uppercase tracking-widest text-ink/60">macOS · Android</span>
+        <span className="text-xs font-extrabold uppercase tracking-widest text-ink/60">macOS · Windows · Android</span>
       </div>
       <p className={`font-black leading-tight mb-1.5 ${big ? 'text-2xl md:text-3xl' : 'text-lg'}`}>
-        {ru ? 'Своё приложение IMBA для Mac и Android' : 'The IMBA app for Mac and Android'}
+        {ru ? 'Своё приложение IMBA для Mac, Windows и Android' : 'The IMBA app for Mac, Windows and Android'}
       </p>
       <p className="text-sm text-ink/75 leading-relaxed mb-4">
         {ru
@@ -40,11 +46,17 @@ export function ImbaMacApp({ locale = 'en', big = false }: { locale?: string; bi
         <a href={IMBA_ANDROID_URL} className="flex items-center gap-1.5 pill pill-ink pill-sm w-fit text-xs">
           <Download className="w-3.5 h-3.5" strokeWidth={2.5} /> Android (APK)
         </a>
+        <a href={IMBA_WINDOWS_URLS.x64} className="flex items-center gap-1.5 pill pill-ink pill-sm w-fit text-xs">
+          <Download className="w-3.5 h-3.5" strokeWidth={2.5} /> Windows
+        </a>
+        <a href={IMBA_WINDOWS_URLS.arm} className="flex items-center gap-1.5 pill pill-paper pill-sm w-fit text-xs" style={{ border: '2px solid var(--ink)' }}>
+          <Download className="w-3.5 h-3.5" strokeWidth={2.5} /> Windows ARM
+        </a>
       </div>
       <p className="text-xs font-bold text-ink/60">
         {ru
-          ? 'Скоро: своё приложение вместо Happ на iOS и Windows.'
-          : 'Coming soon: our own app instead of Happ on iOS and Windows.'}
+          ? 'Скоро: своё приложение вместо Happ на iOS.'
+          : 'Coming soon: our own app instead of Happ on iOS.'}
       </p>
     </div>
   )

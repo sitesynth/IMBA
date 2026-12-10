@@ -12,6 +12,51 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: 'imba-app-windows-android',
+    ogImage: 'https://www.imba.run/blog/imba-app-windows-android.jpg',
+    title: 'IMBA теперь на Windows и Android',
+    excerpt: 'Вышли свои приложения IMBA для Windows и Android: вошёл в аккаунт, нажал одну кнопку, и VPN работает. Режим АнтиБС и радио внутри.',
+    category: 'Новости',
+    categoryColor: 'var(--yellow)',
+    date: '11 декабря 2026',
+    readTime: '2 мин',
+    content: `
+Обещали после Mac приехать на **Windows и Android**. Приехали.
+
+## Скачать
+
+- **Android:** [скачать APK](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-android/IMBA-Android.apk)
+- **Windows, обычный компьютер:** [скачать установщик](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows/IMBA-4.0.0-x64-installer.exe)
+- **Windows на ARM:** [скачать установщик](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows/IMBA-4.0.0-arm64-installer.exe)
+- **Windows без установки:** [portable-версия](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows/IMBA-4.0.0-x64-portable.exe)
+
+## Что внутри
+
+- **Вход по аккаунту IMBA:** подписка и серверы подтягиваются сами, копировать ссылки не надо
+- **VPN в одно нажатие**
+- **Режим АнтиБС** на случай, когда обычное подключение не проходит
+- **Радио**, на Android с управлением на экране блокировки
+
+## Как поставить на Android
+
+1. Скачай файл IMBA-Android.apk на телефон.
+2. Открой его и разреши установку из этого источника.
+3. Войди в аккаунт IMBA и нажми большую кнопку.
+
+Нужен телефон с 64-битным процессором, это почти все телефоны последних лет.
+
+## Как поставить на Windows
+
+1. Скачай установщик и запусти его.
+2. Windows может предупредить о неизвестном издателе: у файла пока нет цифровой подписи. Нажми **«Подробнее»**, потом **«Выполнить в любом случае»**.
+3. Войди в аккаунт IMBA через браузер и нажми большую кнопку.
+
+## А Mac и iPhone
+
+Приложение для Mac уже есть: [как поставить](/blog/imba-app-macos). На iPhone пока работает Happ, ссылка подписки лежит в кабинете.
+`,
+  },
+  {
     slug: 'telega-vsegda-edet',
     ogImage: 'https://www.imba.run/blog/telega-vsegda-edet.jpg',
     title: 'Телега всегда едет: как починить Telegram без VPN',
