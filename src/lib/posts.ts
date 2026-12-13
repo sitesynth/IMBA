@@ -12,6 +12,96 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: 'imba-reserve-channel',
+    ogImage: 'https://www.imba.run/blog/imba-reserve-channel.jpg',
+    title: 'Кончились пончики? Вот вам пышка: запасной вход в IMBA',
+    excerpt: 'Теперь в приложениях IMBA два входа: если московский не отвечает, VPN сам уходит через Петербург. На Mac, Windows и Android.',
+    category: 'Новости',
+    categoryColor: 'var(--yellow)',
+    date: '14 декабря 2026',
+    readTime: '2 мин',
+    content: `
+В Москве пончики, в Петербурге пышки. У IMBA теперь есть и то и другое: **два входа вместо одного**.
+
+## Что было
+
+Чтобы попасть на сервер в Амстердаме или Лиссабоне, VPN сначала заходит на сервер в России. Он стоял в Москве. Если он падал или провайдер его блокировал, VPN переставал работать, и оставалось только ждать.
+
+## Что стало
+
+Появился второй вход, в Петербурге: другой город и другая сеть.
+
+- Приложение само следит, отвечает ли вход.
+- Если московский перестал отвечать, трафик уходит через Петербург.
+- Когда Москва оживает, приложение возвращается на неё.
+- Нажимать, переподключаться и выбирать другой сервер не нужно.
+- Выходной адрес не меняется: для сайтов вы остаётесь в той же стране.
+- Российские сайты, как и раньше, открываются напрямую.
+
+## Почему это лучше, чем Happ
+
+Happ мы по-прежнему поддерживаем, ссылка подписки в кабинете работает. Но запасного входа там нет: Happ ходит по одному адресу из подписки. Если этот адрес не отвечает, VPN молчит, пока вход не заработает снова.
+
+Приложение IMBA в этот момент переключается само. И ссылки в него копировать не надо: вошли в аккаунт, нажали большую кнопку.
+
+## Где работает
+
+В приложениях IMBA для **Mac, Windows и Android**. Если приложение уже стоит, скачайте свежую версию и установите поверх старой.
+
+## Скачать
+
+- **Mac:** [M1 и новее](https://github.com/sitesynth/imba-client/releases/latest/download/IMBA-macOS-AppleSilicon.dmg) · [Intel](https://github.com/sitesynth/imba-client/releases/latest/download/IMBA-macOS-Intel.dmg)
+- **Windows:** [установщик](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows/IMBA-4.0.0-x64-installer.exe) · [для ARM](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows/IMBA-4.0.0-arm64-installer.exe)
+- **Android:** [APK](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-android/IMBA-Android.apk)
+- [Все файлы и описание на GitHub](https://github.com/sitesynth/imba-client)
+`,
+  },
+  {
+    slug: 'imba-reserve-channel-en',
+    ogImage: 'https://www.imba.run/blog/imba-reserve-channel.jpg',
+    title: 'Out of ponchiks? Have a pyshka: IMBA now has a spare entry',
+    excerpt: 'IMBA apps now keep two entry points: if Moscow does not answer, the VPN goes through Saint Petersburg by itself. Mac, Windows and Android.',
+    category: 'News',
+    categoryColor: 'var(--yellow)',
+    date: 'December 14, 2026',
+    readTime: '2 min',
+    content: `
+In Moscow it is a ponchik, in Saint Petersburg it is a pyshka. IMBA now has both: **two entry points instead of one**.
+
+## How it was
+
+To reach a server in Amsterdam or Lisbon, the VPN first goes through a server in Russia. That one was in Moscow. If it went down or a provider blocked it, the VPN stopped working and all you could do was wait.
+
+## How it is now
+
+There is a second entry point in Saint Petersburg: another city and another network.
+
+- The app watches whether the entry point answers.
+- If Moscow stops answering, traffic goes through Saint Petersburg.
+- When Moscow comes back, the app returns to it.
+- Nothing to tap, no reconnecting, no picking another server.
+- Your exit address stays the same: websites see you in the same country.
+- Russian websites still open directly.
+
+## Why this beats Happ
+
+We still support Happ, and the subscription link in your account works. But there is no spare entry there: Happ uses the single address from the subscription. If that address does not answer, the VPN stays silent until it works again.
+
+The IMBA app switches over by itself. There are no links to copy either: sign in and press the big button.
+
+## Where it works
+
+In the IMBA apps for **Mac, Windows and Android**. If you already have the app, download the latest version and install it over the old one.
+
+## Download
+
+- **Mac:** [M1 and newer](https://github.com/sitesynth/imba-client/releases/latest/download/IMBA-macOS-AppleSilicon.dmg) · [Intel](https://github.com/sitesynth/imba-client/releases/latest/download/IMBA-macOS-Intel.dmg)
+- **Windows:** [installer](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows/IMBA-4.0.0-x64-installer.exe) · [for ARM](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows/IMBA-4.0.0-arm64-installer.exe)
+- **Android:** [APK](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-android/IMBA-Android.apk)
+- [All files and description on GitHub](https://github.com/sitesynth/imba-client)
+`,
+  },
+  {
     slug: 'imba-app-windows-android',
     ogImage: 'https://www.imba.run/blog/imba-app-windows-android.jpg',
     title: 'IMBA теперь на Windows и Android',

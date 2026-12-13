@@ -1,5 +1,23 @@
 {
-  "rev": 25, "tunnel": {"enabled": true, "hosts": ["imba.run", "imba.live", "tracksnack.live", "suno.ai", "suno.com", "pub-ce6e6c9adfd7492fa0d207b6e3b07dc1.r2.dev"]}, "radio": {"native": true, "queue_url": "https://www.tracksnack.live/api/queue", "epoch_ms": 1767225600000, "artist": "Chef Miguel"}, "flags": {
+  "rev": 26,
+  "tunnel": {
+    "enabled": true,
+    "hosts": [
+      "imba.run",
+      "imba.live",
+      "tracksnack.live",
+      "suno.ai",
+      "suno.com",
+      "pub-ce6e6c9adfd7492fa0d207b6e3b07dc1.r2.dev"
+    ]
+  },
+  "radio": {
+    "native": true,
+    "queue_url": "https://www.tracksnack.live/api/queue",
+    "epoch_ms": 1767225600000,
+    "artist": "Chef Miguel"
+  },
+  "flags": {
     "close_quits_macos": true,
     "close_quits_other": false,
     "bypass_russia": false
@@ -233,5 +251,12 @@
   "cities": {
     "geneva": "geneva",
     "женева": "geneva"
+  },
+  "entries": {
+    "platforms": [
+      "macos",
+      "android",
+      "windows"
+    ]
   }
 }
