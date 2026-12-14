@@ -1,5 +1,5 @@
 {
-  "rev": 26,
+  "rev": 27,
   "tunnel": {
     "enabled": true,
     "hosts": [
@@ -12,7 +12,7 @@
     ]
   },
   "radio": {
-    "native": true,
+    "native": false,
     "queue_url": "https://www.tracksnack.live/api/queue",
     "epoch_ms": 1767225600000,
     "artist": "Chef Miguel"
