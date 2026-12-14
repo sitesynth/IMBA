@@ -31,7 +31,16 @@ class H(BaseHTTPRequestHandler):
             lines = lf.read_text(errors="replace").splitlines()
             log_lines = lines[-40:]
 
-        body = json.dumps({"status": status, "log": log_lines}).encode()
+        # per-node visits (last run details)
+        visits = {}
+        for vf in BASE.glob("*/visits.json"):
+            node_key = vf.parent.name  # e.g. "amsterdam-v4"
+            try:
+                visits[node_key] = json.loads(vf.read_text())
+            except Exception:
+                pass
+
+        body = json.dumps({"status": status, "log": log_lines, "visits": visits}).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))

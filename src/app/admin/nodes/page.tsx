@@ -30,9 +30,25 @@ interface WarmEntry {
   fam: number
 }
 
+interface VisitStep {
+  type: 'maps_start' | 'walk' | 'search' | 'search_maps'
+  lat?: number
+  lon?: number
+  query?: string
+  loc?: boolean
+  t: string
+}
+
+interface VisitLog {
+  city: string
+  date: string
+  steps: VisitStep[]
+}
+
 interface WarmStatus {
   status: Record<string, WarmEntry>
   log: string[]
+  visits: Record<string, VisitLog>
   error?: string
 }
 
@@ -108,15 +124,43 @@ function GeoWarmPanel({ nodeName }: { nodeName: string }) {
         })}
       </div>
 
-      {warmStatus && warmStatus.log.length > 0 && (
+      {warmStatus && (v4 || v6) && (
         <details className="mt-3">
-          <summary className="text-xs text-gray-400 cursor-pointer hover:text-gray-600">Лог крона</summary>
-          <pre className="mt-2 text-xs text-gray-500 bg-gray-50 rounded p-2 overflow-x-auto max-h-40 overflow-y-auto">
-            {warmStatus.log
-              .filter(l => l.toLowerCase().includes(nodeName))
-              .slice(-10)
-              .join('\n') || warmStatus.log.slice(-10).join('\n')}
-          </pre>
+          <summary className="text-xs text-gray-400 cursor-pointer hover:text-gray-600 select-none">
+            Детали последних прогонов
+          </summary>
+          <div className="mt-2 space-y-3">
+            {[4, 6].map(fam => {
+              const key = `${nodeName}-v${fam}`
+              const vlog = warmStatus.visits?.[key]
+              if (!vlog) return (
+                <div key={fam} className="text-xs text-gray-400 italic">v{fam}: данных нет</div>
+              )
+              return (
+                <div key={fam} className="bg-gray-50 rounded p-2">
+                  <p className="text-xs font-mono font-bold text-gray-500 mb-1">
+                    v{fam} · {vlog.city} · {vlog.date.replace('T', ' ').replace('Z', ' UTC')}
+                  </p>
+                  <div className="space-y-0.5">
+                    {vlog.steps.map((s, i) => (
+                      <div key={i} className="flex gap-2 text-xs text-gray-600">
+                        <span className="text-gray-400 font-mono w-14 shrink-0">{s.t}</span>
+                        {s.type === 'walk' && (
+                          <span>
+                            📍 {s.lat},{s.lon}
+                            {s.loc === false && <span className="text-orange-400 ml-1">(кнопка не найдена)</span>}
+                          </span>
+                        )}
+                        {s.type === 'maps_start' && <span>🗺 старт {s.lat},{s.lon}</span>}
+                        {s.type === 'search' && <span>🔍 поиск: {s.query}</span>}
+                        {s.type === 'search_maps' && <span>📌 {s.query} @ {s.lat},{s.lon}</span>}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
         </details>
       )}
     </div>

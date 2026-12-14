@@ -304,11 +304,33 @@ def show_my_location(page):
     return click_first(page, sels)
 
 
+_visit_log: list = []
+
+
+def _log(entry: dict):
+    import datetime
+    entry["t"] = datetime.datetime.utcnow().strftime("%H:%M:%S")
+    _visit_log.append(entry)
+
+
+def _save_log():
+    import datetime
+    try:
+        with open(f"{DATA}/visits.json", "w") as f:
+            json.dump({
+                "city": CITY, "date": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "steps": _visit_log,
+            }, f)
+    except Exception:
+        pass
+
+
 def walk(ctx, page):
     """A stroll on foot: 30-90 m per step, asking the map where we are."""
     lat, lon = jitter(LAT), jitter(LON)
     heading = random.uniform(0, 2 * math.pi)
     visit(page, f"https://www.google.com/maps/@{lat},{lon},17z")
+    _log({"type": "maps_start", "lat": round(lat, 5), "lon": round(lon, 5)})
     for step in range(1, random.randint(8, 14)):
         heading += random.uniform(-0.6, 0.6)
         metres = random.uniform(30, 90)
@@ -317,10 +339,14 @@ def walk(ctx, page):
         ctx.set_geolocation({"latitude": lat, "longitude": lon, "accuracy": random.randint(8, 30)})
         found = show_my_location(page)
         print(f"step {step}: {lat:.5f},{lon:.5f} location button {'clicked' if found else 'NOT FOUND'}")
+        _log({"type": "walk", "lat": round(lat, 5), "lon": round(lon, 5), "loc": found})
         pause(20, 50)
         if step % 4 == 0:
-            visit(page, f"https://www.google.com/maps/search/{quote_plus(random.choice(PLACES))}/@{lat},{lon},16z")
+            place = random.choice(PLACES)
+            visit(page, f"https://www.google.com/maps/search/{quote_plus(place)}/@{lat},{lon},16z")
+            _log({"type": "search_maps", "query": place, "lat": round(lat, 5), "lon": round(lon, 5)})
     page.screenshot(path=f"{DATA}/last.png")
+    _save_log()
 
 
 def search(page):
@@ -335,6 +361,7 @@ def search(page):
         except SystemExit:
             open(flag, "w").close()
             raise
+        _log({"type": "search", "query": q})
         click_first(page, ["text=Use precise location", "text=Update location",
                            "text=Genauen Standort verwenden", "text=Utiliser ma position précise",
                            "text=Utilizar localização precisa", "text=Precieze locatie gebruiken",
