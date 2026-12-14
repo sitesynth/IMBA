@@ -1,5 +1,7 @@
 {
   "version": 1,
+  "enabled": true,
+  "android": {"player": "lottie", "render": "hardware", "async_updates": true, "refresh_hz": 0},
   "morph": true,
   "marquee": {
     "enabled": true,
