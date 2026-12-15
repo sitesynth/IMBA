@@ -4,14 +4,20 @@ import { Server, MapPin, RefreshCw, CheckCircle, XCircle, Clock } from 'lucide-r
 import { NodeDiagnostics, DiagnosticData, AttackReport } from '@/components/NodeDiagnostics'
 import { getAdminToken } from '@/lib/admin-api'
 
-const VPN_NODES = [
-  { host: '157.173.36.241', city: '🇵🇹 Lisbon',       name: 'lisbon' },
-  { host: '155.103.216.71', city: '🇺🇸 Jacksonville',  name: 'jacksonville' },
-  { host: '85.31.148.149',  city: '🇳🇱 Amsterdam',     name: 'amsterdam' },
-  { host: '38.45.81.43',    city: '🇨🇿 Prague',        name: 'prague' },
-  { host: '45.90.56.16',    city: '🇨🇭 Geneva',        name: 'geneva' },
-  { host: '31.70.101.181',  city: '🇩🇪 Berlin',        name: 'berlin' },
-]
+const COUNTRY_FLAG: Record<string, string> = {
+  PT: '🇵🇹', US: '🇺🇸', NL: '🇳🇱', CZ: '🇨🇿', CH: '🇨🇭', DE: '🇩🇪',
+  FR: '🇫🇷', GB: '🇬🇧', FI: '🇫🇮', SE: '🇸🇪', NO: '🇳🇴', PL: '🇵🇱',
+  UA: '🇺🇦', RU: '🇷🇺', TR: '🇹🇷', JP: '🇯🇵', SG: '🇸🇬', AU: '🇦🇺',
+  CA: '🇨🇦', GR: '🇬🇷',
+}
+
+interface NodeInfo {
+  host: string
+  name: string
+  country: string
+  connected: boolean
+  disabled: boolean
+}
 
 async function adminFetch<T>(path: string): Promise<T> {
   const token = getAdminToken()
@@ -168,6 +174,16 @@ function GeoWarmPanel({ nodeName }: { nodeName: string }) {
 }
 
 export default function NodesPage() {
+  const [nodes, setNodes] = useState<NodeInfo[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    adminFetch<NodeInfo[]>('/v1/admin/nodes')
+      .then(setNodes)
+      .catch(() => {})
+      .finally(() => setLoading(false))
+  }, [])
+
   return (
     <div className="space-y-6">
       <div>
@@ -175,25 +191,35 @@ export default function NodesPage() {
         <p className="text-sm text-gray-500">Диагностика нод и гео-прогрев</p>
       </div>
 
-      {VPN_NODES.map((node) => (
-        <div key={node.host} className="bg-white rounded-lg border border-gray-200 p-6">
-          <div className="flex items-center gap-3 mb-6">
-            <Server className="w-6 h-6 text-gray-600" strokeWidth={2} />
-            <div>
-              <h2 className="text-xl font-bold text-gray-900">{node.city}</h2>
-              <p className="text-xs font-mono text-gray-400">{node.host}</p>
+      {loading && <p className="text-sm text-gray-400">Загрузка нод…</p>}
+
+      {nodes.map((node) => {
+        const flag = COUNTRY_FLAG[node.country] ?? '🌐'
+        const city = `${flag} ${node.name}`
+        const warmName = node.name.toLowerCase().replace(/\s+/g, '_')
+        return (
+          <div key={node.host} className="bg-white rounded-lg border border-gray-200 p-6">
+            <div className="flex items-center gap-3 mb-6">
+              <Server className="w-6 h-6 text-gray-600" strokeWidth={2} />
+              <div>
+                <h2 className="text-xl font-bold text-gray-900">{city}</h2>
+                <p className="text-xs font-mono text-gray-400">{node.host}</p>
+              </div>
+              {node.disabled && (
+                <span className="ml-auto text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded">отключена</span>
+              )}
             </div>
+
+            <NodeDiagnostics
+              host={node.host}
+              fetchDiagnostic={(h) => adminFetch<DiagnosticData>(`/v1/admin/nodes/${h}/diagnose`)}
+              fetchReport={(h, hours) => adminFetch<AttackReport>(`/v1/admin/nodes/${h}/report?hours=${hours}`)}
+            />
+
+            <GeoWarmPanel nodeName={warmName} />
           </div>
-
-          <NodeDiagnostics
-            host={node.host}
-            fetchDiagnostic={(h) => adminFetch<DiagnosticData>(`/v1/admin/nodes/${h}/diagnose`)}
-            fetchReport={(h, hours) => adminFetch<AttackReport>(`/v1/admin/nodes/${h}/report?hours=${hours}`)}
-          />
-
-          <GeoWarmPanel nodeName={node.name} />
-        </div>
-      ))}
+        )
+      })}
     </div>
   )
 }
