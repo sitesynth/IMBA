@@ -15,10 +15,20 @@
  * every part must be safe to run twice.
  */
 
+/* Diagnostics (temporary): what the page and the app's player tell each other, in the app's log. */
+(function(){
+if(window.__imbaDiag)return;window.__imbaDiag=1;
+var L=window.__imbaLog=function(x){try{imbaRadioNative.log(String(x));}catch(e){}};
+document.addEventListener('visibilitychange',function(){L('page is '+document.visibilityState);});
+window.addEventListener('error',function(e){L('page error: '+(e&&e.message));});
+try{var ms=navigator.mediaSession;if(ms&&ms.setActionHandler){var sah=ms.setActionHandler.bind(ms);
+ms.setActionHandler=function(a,h){return sah(a,h?function(d){L('system media key: '+a);return h(d);}:h);};}}catch(e){}
+})();
+
 /* The page speaks WebKit's message handler (the Mac and iPhone apps); here it goes to the app. */
 window.webkit = window.webkit || {};
 window.webkit.messageHandlers = window.webkit.messageHandlers || {};
-window.webkit.messageHandlers.imbaRadio = { postMessage: function (o) { imbaRadioNative.post(JSON.stringify(o)); } };
+window.webkit.messageHandlers.imbaRadio = { postMessage: function (o) { if (o && window.__imbaLast !== o.playing) { window.__imbaLast = o.playing; window.__imbaLog && window.__imbaLog('page says playing=' + o.playing + ' (' + document.visibilityState + ')'); } imbaRadioNative.post(JSON.stringify(o)); } };
 
 /*
  * The sound: the page's <audio> elements become stand-ins with the same interface; the app's players
@@ -31,11 +41,12 @@ var P=HTMLMediaElement.prototype,seq=0,map={};
 function od(n){return Object.getOwnPropertyDescriptor(P,n);}
 var R={src:od('src'),t:od('currentTime'),paused:od('paused'),vol:od('volume'),d:od('duration'),muted:od('muted')},rPause=P.pause;
 function st(e){var s=e.__ia;if(!s){s=e.__ia={id:++seq,src:'',t:0,d:NaN,paused:true,vol:1,rs:0,err:null,ended:false,at:0,local:false};map[s.id]=e;}return s;}
-function call(s,c,a){if(!s.local)N.audio(s.id,c,a==null?'':String(a));}
+function LG(x){if(window.__imbaLog)window.__imbaLog(x);}
+function call(s,c,a){if(!s.local){if(c!=='volume'&&c!=='seek')LG('page -> player '+s.id+': '+c);N.audio(s.id,c,a==null?'':String(a));}}
 function fire(e,t){e.dispatchEvent(new Event(t));}
 function def(n,g,x){var d={configurable:true,get:g};if(x)d.set=x;Object.defineProperty(P,n,d);}
 function now(s){return s.paused||!s.at?s.t:s.t+(performance.now()-s.at)/1000;}
-def('src',function(){return st(this).src;},function(v){var s=st(this);v=v?new URL(String(v),location.href).href:'';s.src=v;s.t=0;s.at=0;s.d=NaN;s.rs=0;s.err=null;s.ended=false;s.paused=true;s.local=v.indexOf('data:')===0;if(s.local){s.d=0.1;s.rs=4;}else N.audio(s.id,'src',v);});
+def('src',function(){return st(this).src;},function(v){var s=st(this);v=v?new URL(String(v),location.href).href:'';s.src=v;s.t=0;s.at=0;s.d=NaN;s.rs=0;s.err=null;s.ended=false;s.paused=true;s.local=v.indexOf('data:')===0;if(s.local){s.d=0.1;s.rs=4;}else{LG('page -> player '+s.id+': src …'+v.slice(-36));N.audio(s.id,'src',v);}});
 def('currentSrc',function(){return st(this).src;});
 def('currentTime',function(){return now(st(this));},function(v){var s=st(this);s.t=+v||0;s.at=0;call(s,'seek',Math.round(s.t*1000));});
 def('duration',function(){return st(this).d;});
@@ -49,7 +60,7 @@ P.pause=function(){var s=st(this);if(s.paused)return;s.t=now(s);s.paused=true;s.
 P.load=function(){var s=st(this);s.t=0;s.at=0;s.paused=true;s.ended=false;s.err=null;if(!s.local){s.rs=0;s.d=NaN;}call(s,'load');};
 var rm=Element.prototype.removeAttribute;
 Element.prototype.removeAttribute=function(n){if(this instanceof HTMLMediaElement&&String(n).toLowerCase()==='src'){var s=st(this);s.src='';s.local=false;N.audio(s.id,'src','');}return rm.apply(this,arguments);};
-window.__imbaAudio={ev:function(id,type,t,d,playing){var e=map[id];if(!e)return;var s=e.__ia;if(t>=0)s.t=t;s.at=(playing&&!s.paused)?performance.now():0;if(d>0)s.d=d;
+window.__imbaAudio={ev:function(id,type,t,d,playing){var e=map[id];if(type!=='time')LG('player '+id+' -> page: '+type+' t='+t+' d='+d+' sounding='+playing+(e?'':' (no element)'));if(!e)return;var s=e.__ia;if(t>=0)s.t=t;s.at=(playing&&!s.paused)?performance.now():0;if(d>0)s.d=d;
 if(type==='meta'){s.rs=4;fire(e,'loadedmetadata');fire(e,'durationchange');fire(e,'canplay');}
 else if(type==='time'){fire(e,'timeupdate');}
 else if(type==='ended'){s.paused=true;s.ended=true;s.at=0;fire(e,'timeupdate');fire(e,'pause');fire(e,'ended');}
