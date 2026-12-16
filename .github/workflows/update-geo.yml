@@ -1,0 +1,27 @@
+name: Update geo database
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update geoip-ru.srs
+        run: python3 scripts/update-geo.py
+      - name: Commit if changed
+        run: |
+          git config user.name "geo-bot"
+          git config user.email "noreply@imba.live"
+          git add public/app/geo/geoip-ru.srs
+          if git diff --cached --quiet; then
+            echo "Нет изменений"
+          else
+            git commit -m "geo: update Russian IP database"
+            git push
+          fi
