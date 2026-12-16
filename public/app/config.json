@@ -1,5 +1,5 @@
 {
-  "rev": 27,
+  "rev": 28,
   "tunnel": {
     "enabled": true,
     "hosts": [
@@ -30,7 +30,7 @@
     "traffic_poll_s": 60
   },
   "links": {
-    "api": "https://api.imba.live",
+    "api": "https://app.imba.live",
     "site": "https://www.imba.run"
   },
   "theme": {
