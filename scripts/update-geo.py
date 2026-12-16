@@ -56,22 +56,18 @@ def build_srs(v4_cidrs_text, v6_cidrs_text):
     v6 = merge_ranges(parse_cidrs_v6(v6_cidrs_text))
     print(f"  IPv4: {len(v4)} диапазонов, IPv6: {len(v6)} диапазонов")
 
-    buf = io.BytesIO()
-    # Header: version=1, b1=0, type=6, b3=1, count=len(v4) as uint64
-    buf.write(bytes([0x01, 0x00, 0x06, 0x01]))
-    buf.write(struct.pack('>Q', len(v4)))
-    # IPv4 pairs: 0x04 + 4 bytes each
-    for s, e in v4:
-        buf.write(b'\x04' + struct.pack('>I', s))
-        buf.write(b'\x04' + struct.pack('>I', e))
-    # IPv6 section header: 11 zero bytes + 0x10, then pairs
-    buf.write(b'\x00' * 11 + b'\x10')
-    for s, e in v6:
-        buf.write(s.to_bytes(16, 'big'))
-        buf.write(e.to_bytes(16, 'big'))
+    return encode([(4, r) for r in v4] + [(16, r) for r in v6])
 
-    raw = buf.getvalue()
-    return b'SRS\x01' + zlib.compress(raw, level=9)
+def encode(ranges):
+    buf = io.BytesIO()
+    # 1 rule, default type, item ip_cidr, ipset version 1
+    buf.write(bytes([0x01, 0x00, 0x06, 0x01]))
+    buf.write(struct.pack('>Q', len(ranges)))
+    for size, (s, e) in ranges:
+        for addr in (s, e):
+            buf.write(bytes([size]) + addr.to_bytes(size, 'big'))
+    buf.write(b'\xff\x00')  # end of rule, invert=false
+    return b'SRS\x01' + zlib.compress(buf.getvalue(), level=9)
 
 print("Скачиваю IPv4 ru.zone...")
 v4_text = fetch('https://www.ipdeny.com/ipblocks/data/countries/ru.zone')
