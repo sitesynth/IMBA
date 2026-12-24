@@ -6,8 +6,7 @@ export const IMBA_MAC_URLS = {
   intel: `${RELEASE}/IMBA-macOS-Intel.dmg`,
 }
 
-export const IMBA_ANDROID_URL =
-  'https://github.com/sitesynth/imba-client/releases/download/v4.0.0-android/IMBA-Android.apk'
+export const IMBA_ANDROID_URL = '/api/download/android'
 
 const WINDOWS = 'https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows'
 export const IMBA_WINDOWS_URLS = {

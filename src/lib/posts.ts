@@ -52,7 +52,7 @@ Happ мы по-прежнему поддерживаем, ссылка подп�
 
 - **Mac:** [M1 и новее](https://github.com/sitesynth/imba-client/releases/latest/download/IMBA-macOS-AppleSilicon.dmg) · [Intel](https://github.com/sitesynth/imba-client/releases/latest/download/IMBA-macOS-Intel.dmg)
 - **Windows:** [установщик](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows/IMBA-4.0.0-x64-installer.exe) · [для ARM](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows/IMBA-4.0.0-arm64-installer.exe)
-- **Android:** [APK](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-android/IMBA-Android.apk)
+- **Android:** [APK](https://www.imba.live/api/download/android)
 - [Все файлы и описание на GitHub](https://github.com/sitesynth/imba-client)
 `,
   },
@@ -97,7 +97,7 @@ In the IMBA apps for **Mac, Windows and Android**. If you already have the app, 
 
 - **Mac:** [M1 and newer](https://github.com/sitesynth/imba-client/releases/latest/download/IMBA-macOS-AppleSilicon.dmg) · [Intel](https://github.com/sitesynth/imba-client/releases/latest/download/IMBA-macOS-Intel.dmg)
 - **Windows:** [installer](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows/IMBA-4.0.0-x64-installer.exe) · [for ARM](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows/IMBA-4.0.0-arm64-installer.exe)
-- **Android:** [APK](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-android/IMBA-Android.apk)
+- **Android:** [APK](https://www.imba.live/api/download/android)
 - [All files and description on GitHub](https://github.com/sitesynth/imba-client)
 `,
   },
@@ -115,7 +115,7 @@ In the IMBA apps for **Mac, Windows and Android**. If you already have the app, 
 
 ## Скачать
 
-- **Android:** [скачать APK](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-android/IMBA-Android.apk)
+- **Android:** [скачать APK](https://www.imba.live/api/download/android)
 - **Windows, обычный компьютер:** [скачать установщик](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows/IMBA-4.0.0-x64-installer.exe)
 - **Windows на ARM:** [скачать установщик](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows/IMBA-4.0.0-arm64-installer.exe)
 - **Windows без установки:** [portable-версия](https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows/IMBA-4.0.0-x64-portable.exe)
