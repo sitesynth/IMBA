@@ -12,6 +12,80 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: 'imba-app-iphone',
+    ogImage: 'https://www.imba.live/blog/imba-app-iphone.jpg',
+    title: 'IMBA теперь на iPhone',
+    excerpt: 'Вышло своё приложение IMBA для iPhone: вошёл в аккаунт, нажал одну кнопку, и VPN работает. Ставится через TestFlight.',
+    category: 'Новости',
+    categoryColor: 'var(--yellow)',
+    date: '28 декабря 2026',
+    readTime: '2 мин',
+    content: `
+После Mac, Windows и Android своё приложение приехало и на **iPhone**.
+
+## Скачать
+
+**[Установить IMBA на iPhone через TestFlight](https://testflight.apple.com/join/5GPPPgj1)**
+
+TestFlight — официальное приложение Apple для тестовых версий. В App Store IMBA пока нет.
+
+## Что внутри
+
+- **Вход по аккаунту IMBA:** подписка и серверы подтягиваются сами, копировать ссылки не надо
+- **VPN в одно нажатие**
+- **Режим АнтиБС** на случай, когда обычное подключение не проходит
+- **Радио** с управлением на экране блокировки
+
+## Как поставить
+
+1. Установи **TestFlight** из App Store.
+2. Открой на iPhone [ссылку IMBA](https://testflight.apple.com/join/5GPPPgj1), нажми **«Принять»**, потом **«Установить»**.
+3. Открой IMBA, войди в аккаунт и нажми большую кнопку.
+4. iPhone спросит разрешение добавить конфигурацию VPN. Нажми **«Разрешить»**.
+
+Нужна iOS 15 или новее. Новые версии тоже приходят через TestFlight.
+
+Это тестовая версия. Если что-то не работает, напиши в поддержку в кабинете.
+`,
+  },
+  {
+    slug: 'imba-app-iphone-en',
+    ogImage: 'https://www.imba.live/blog/imba-app-iphone.jpg',
+    title: 'IMBA is now on iPhone',
+    excerpt: 'Our own IMBA app for iPhone is out: sign in, press one button, and the VPN is on. Install it through TestFlight.',
+    category: 'News',
+    categoryColor: 'var(--yellow)',
+    date: 'December 28, 2026',
+    readTime: '2 min',
+    content: `
+After Mac, Windows and Android, our own app has arrived on **iPhone**.
+
+## Download
+
+**[Install IMBA on iPhone through TestFlight](https://testflight.apple.com/join/5GPPPgj1)**
+
+TestFlight is Apple's official app for test versions. IMBA is not in the App Store yet.
+
+## What is inside
+
+- **Sign in with your IMBA account:** your subscription and servers load by themselves, no links to copy
+- **One-tap VPN**
+- **Anti-whitelist mode** for when a regular connection does not get through
+- **Radio** with controls on the lock screen
+
+## How to install
+
+1. Install **TestFlight** from the App Store.
+2. Open [the IMBA link](https://testflight.apple.com/join/5GPPPgj1) on your iPhone, tap **Accept**, then **Install**.
+3. Open IMBA, sign in and press the big button.
+4. iOS will ask to add a VPN configuration. Tap **Allow**.
+
+You need iOS 15 or newer. New versions arrive through TestFlight too.
+
+This is a test version. If something does not work, write to support in your account.
+`,
+  },
+  {
     slug: 'imba-reserve-channel',
     ogImage: 'https://www.imba.run/blog/imba-reserve-channel.jpg',
     title: 'Кончились пончики? Вот вам пышка: запасной вход в IMBA',

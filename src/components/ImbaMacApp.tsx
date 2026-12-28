@@ -7,6 +7,7 @@ export const IMBA_MAC_URLS = {
 }
 
 export const IMBA_ANDROID_URL = '/api/download/android'
+export const IMBA_IPHONE_URL = 'https://testflight.apple.com/join/5GPPPgj1'
 
 const WINDOWS = 'https://github.com/sitesynth/imba-client/releases/download/v4.0.0-windows'
 export const IMBA_WINDOWS_URLS = {
@@ -25,10 +26,10 @@ export function ImbaMacApp({ locale = 'en', big = false }: { locale?: string; bi
         <span className="chip" style={{ background: 'var(--paper)', borderColor: 'var(--ink)' }}>
           {ru ? 'Новинка' : 'New'}
         </span>
-        <span className="text-xs font-extrabold uppercase tracking-widest text-ink/60">macOS · Windows · Android</span>
+        <span className="text-xs font-extrabold uppercase tracking-widest text-ink/60">macOS · Windows · Android · iPhone</span>
       </div>
       <p className={`font-black leading-tight mb-1.5 ${big ? 'text-2xl md:text-3xl' : 'text-lg'}`}>
-        {ru ? 'Своё приложение IMBA для Mac, Windows и Android' : 'The IMBA app for Mac, Windows and Android'}
+        {ru ? 'Своё приложение IMBA для Mac, Windows, Android и iPhone' : 'The IMBA app for Mac, Windows, Android and iPhone'}
       </p>
       <p className="text-sm text-ink/75 leading-relaxed mb-4">
         {ru
@@ -45,6 +46,9 @@ export function ImbaMacApp({ locale = 'en', big = false }: { locale?: string; bi
         <a href={IMBA_ANDROID_URL} className="flex items-center gap-1.5 pill pill-ink pill-sm w-fit text-xs">
           <Download className="w-3.5 h-3.5" strokeWidth={2.5} /> Android (APK)
         </a>
+        <a href={IMBA_IPHONE_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 pill pill-ink pill-sm w-fit text-xs">
+          <Download className="w-3.5 h-3.5" strokeWidth={2.5} /> iPhone (TestFlight)
+        </a>
         <a href={IMBA_WINDOWS_URLS.x64} className="flex items-center gap-1.5 pill pill-ink pill-sm w-fit text-xs">
           <Download className="w-3.5 h-3.5" strokeWidth={2.5} /> Windows
         </a>
@@ -54,8 +58,8 @@ export function ImbaMacApp({ locale = 'en', big = false }: { locale?: string; bi
       </div>
       <p className="text-xs font-bold text-ink/60">
         {ru
-          ? 'Скоро: своё приложение вместо Happ на iOS.'
-          : 'Coming soon: our own app instead of Happ on iOS.'}
+          ? 'iPhone: ставится через TestFlight, в App Store приложения пока нет.'
+          : 'iPhone: installs through TestFlight, not in the App Store yet.'}
       </p>
     </div>
   )
